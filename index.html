@@ -2,408 +2,704 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BINA PRIBADI ISLAMI (BPI) AL FIRDAUS</title>
-  <!-- Favicon dari logo header -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPI Al Firdaus — Digital Islamic Workspace</title>
   <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1SsOeJYGHnUe2qN4R-62hruIG84UDoOWu">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  
+
   <style>
     :root {
-      --primary-green: #0b4f32;
-      --secondary-green: #137547;
-      --gold-accent: #c8963e;
-      --gold-light: #fdf8eb;
-      --bg-cream: #f4f8f5;
+      --bg-app: #f1f5f9;
+      --dark-surface: #0f172a;
+      --dark-emerald: #064e3b;
+      --emerald: #10b981;
+      --emerald-soft: #ecfdf5;
+      --amber: #f59e0b;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
     }
 
-    body { background-color: var(--bg-cream); font-family: 'Segoe UI', Roboto, sans-serif; color: #2c3e50; margin: 0; padding: 0; padding-bottom: 60px; }
-    
-    .header-banner {
-      background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
-      color: white;
-      border-bottom: 4px solid var(--gold-accent);
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      padding-bottom: 84px;
+      overflow-x: hidden;
     }
-    
-    .logo-img {
-      width: 65px;
-      height: 65px;
+
+    h1, h2, h3, h4, h5, h6, .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* FLOATING TOP NAVBAR */
+    .floating-nav {
+      position: sticky;
+      top: 12px;
+      z-index: 1030;
+      margin: 12px auto 0 auto;
+      max-width: 1320px;
+      width: calc(100% - 24px);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 8px 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       object-fit: contain;
-      background: white;
-      padding: 4px;
-      border-radius: 50%;
-      border: 3px solid var(--gold-accent);
-    }
-
-    .rotate-box { transition: opacity 0.4s ease-in-out; display: inline-block; }
-
-    .portal-card {
-      background: white;
-      border: 2px solid transparent;
-      border-radius: 16px;
-      padding: 24px 16px;
-      text-align: center;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      cursor: pointer;
-      height: 100%;
-    }
-    .portal-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold-accent);
-      box-shadow: 0 8px 20px rgba(11, 79, 50, 0.15);
-    }
-    .portal-icon {
-      width: 65px;
-      height: 65px;
-      border-radius: 50%;
-      background: var(--gold-light);
-      color: var(--primary-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      margin: 0 auto 14px auto;
-      border: 2px solid var(--gold-accent);
-    }
-
-    .app-layout { display: flex; min-height: calc(100vh - 150px); }
-    .sidebar-desktop {
-      width: 260px;
-      background: var(--primary-green);
-      color: white;
-      border-right: 3px solid var(--gold-accent);
+      background: #fff;
+      padding: 2px;
+      border: 2px solid var(--emerald);
       flex-shrink: 0;
     }
 
-    .nav-custom .nav-link {
-      color: rgba(255, 255, 255, 0.85);
-      padding: 12px 18px;
+    /* RUNNING TEXT MUTIARA HIKMAH DI NAVBAR */
+    .navbar-marquee-wrap {
+      flex: 1;
+      max-width: 520px;
+      margin: 0 16px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 5px 14px;
+      white-space: nowrap;
+    }
+    .navbar-marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeScroll 24s linear infinite;
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+    .navbar-marquee-wrap:hover .navbar-marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .clock-pill {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    /* BENTO GRID PORTAL */
+    .portal-container {
+      max-width: 1220px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .bento-card {
+      border-radius: 26px;
+      padding: 26px;
+      transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+    .bento-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .bento-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+      color: white;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: none;
+    }
+    .bento-hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, transparent 70%);
+      top: -60px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .bento-quran { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: #fff; border: none; }
+    .bento-matsurat { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #fff; border: none; }
+    .bento-ai { background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); color: #fff; border: none; }
+    .bento-mutabaah { background: #ffffff; color: var(--text-main); }
+    .bento-utility { background: #ffffff; color: var(--text-main); padding: 20px; }
+
+    .bento-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .bento-mutabaah .bento-icon-circle,
+    .bento-utility .bento-icon-circle {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    /* SPLIT SCREEN LOGIN */
+    .login-split-wrap {
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    .login-split-card {
+      background: #fff;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .login-visual-side {
+      background: linear-gradient(150deg, #0f172a 0%, #064e3b 100%);
+      color: #fff;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 460px;
+    }
+
+    /* WORKSPACE DASHBOARD */
+    .workspace-container {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .dash-sidebar {
+      background: var(--dark-surface);
+      color: #fff;
+      border-radius: 26px;
+      padding: 20px 16px;
+      position: sticky;
+      top: 84px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.15);
+      transition: width 0.25s ease, padding 0.25s ease;
+    }
+
+    /* SIDEBAR COLLAPSIBLE */
+    #sidebarCol.sidebar-collapsed {
+      width: 96px;
+      flex: 0 0 96px;
+      max-width: 96px;
+    }
+    #contentCol.content-expanded {
+      flex: 1 0 0%;
+      max-width: calc(100% - 96px);
+    }
+    #sidebarCol.sidebar-collapsed .sidebar-label,
+    #sidebarCol.sidebar-collapsed .sidebar-user-meta {
+      display: none !important;
+    }
+    #sidebarCol.sidebar-collapsed .dash-nav .nav-link {
+      justify-content: center;
+      padding: 12px 0;
+    }
+    #sidebarCol.sidebar-collapsed .dash-sidebar-actions .btn {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .dash-nav .nav-link {
+      color: rgba(255, 255, 255, 0.72);
+      border-radius: 14px;
+      padding: 11px 14px;
       font-weight: 600;
-      border-left: 4px solid transparent;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      width: 100%;
       transition: all 0.2s;
     }
-    .nav-custom .nav-link:hover, .nav-custom .nav-link.active {
-      color: white;
-      background: rgba(200, 150, 62, 0.25);
-      border-left-color: var(--gold-accent);
+    .dash-nav .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .dash-nav .nav-link.active {
+      color: #fff;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
     }
 
-    .mobile-bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--primary-green);
-      border-top: 3px solid var(--gold-accent);
-      z-index: 1040;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 6px 0;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
-    }
-    .mobile-bottom-nav .nav-item-mobile {
-      color: rgba(255,255,255,0.75);
-      text-align: center;
-      font-size: 0.65rem;
-      text-decoration: none;
-      background: none;
-      border: none;
-      padding: 2px 4px;
-      flex: 1;
-    }
-    .mobile-bottom-nav .nav-item-mobile.active, .mobile-bottom-nav .nav-item-mobile:hover {
-      color: var(--gold-accent);
-      font-weight: bold;
-    }
-    .mobile-bottom-nav .nav-item-mobile i {
-      font-size: 1.25rem;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .main-wrapper { flex-grow: 1; padding: 20px; }
-
-    .card-custom {
-      border: 1px solid #e2e8f0;
-      border-top: 4px solid var(--primary-green);
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-
-    .section-header {
-      border-left: 5px solid var(--gold-accent);
-      padding-left: 10px;
-      color: var(--primary-green);
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
-
-    .item-card {
+    .workspace-panel {
       background: #ffffff;
-      border: 1px solid #e3e6ed;
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(15, 23, 42, 0.06);
     }
 
-    .badge-target {
-      font-size: 0.7rem;
-      background-color: var(--gold-light);
-      color: #8a6214;
-      border: 1px solid #f3e5c8;
+    .panel-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
     }
 
-    .quote-box {
-      background: #eef7f2;
-      border-left: 4px solid var(--secondary-green);
-      border-radius: 8px;
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
       padding: 14px 16px;
     }
 
+    .item-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .badge-target {
+      font-size: 0.7rem;
+      background: #fef3c7;
+      color: #92400e;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 700;
+    }
+
+    /* TABLE TOOLBAR (SEARCH & PAGINATION) */
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .table-search-group {
+      position: relative;
+      min-width: 210px;
+      flex: 1;
+      max-width: 320px;
+    }
+    .table-search-group i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+    }
+    .table-search-group input {
+      padding-left: 36px;
+    }
+
+    .table-modern thead th {
+      background: #0f172a;
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      padding: 11px 12px;
+      white-space: nowrap;
+    }
+
+    /* BUTTONS */
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .btn-emerald:hover { color: #fff; opacity: 0.94; }
+
+    .btn-dark-pill {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .btn-dark-pill:hover { color: #fff; background: #1e293b; }
+
+    /* MOBILE FLOATING DOCK */
+    .mobile-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 1040;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 8px 6px;
+      display: flex;
+      justify-content: space-around;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+    }
+    .mobile-dock button {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.64rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 6px;
+    }
+    .mobile-dock button i { font-size: 1.15rem; }
+    .mobile-dock button.active { color: #34d399; }
+
+    /* MODALS */
+    .modal-content {
+      border: none;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    }
+    .modal-header {
+      background: #0f172a;
+      color: #fff;
+      border-bottom: none;
+      padding: 16px 22px;
+    }
+
+    .rotate-box { transition: opacity 0.3s ease; }
     .hidden-section { display: none !important; }
 
-    @media (max-width: 767.98px) {
-      .sidebar-desktop { display: none; }
-      .main-wrapper { padding: 12px; }
-      .logo-img { width: 50px; height: 50px; }
-      body { padding-bottom: 70px; }
+    @media (max-width: 991.98px) {
+      .workspace-panel { padding: 18px; }
+      .floating-nav { border-radius: 18px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER UTAMA BPI AL FIRDAUS -->
-  <div class="header-banner py-2 px-3">
-    <div class="container-fluid">
-      <div class="d-flex align-items-center justify-content-between">
-        
-        <button class="btn btn-warning d-md-none me-2 d-none" id="btnHamburgerMobile" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
-          <i class="bi bi-list fs-4"></i>
-        </button>
+  <!-- FLOATING TOP NAVBAR -->
+  <nav class="floating-nav d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2" onclick="bukaHalamanPortal()" style="cursor:pointer;">
+      <img src="https://lh3.googleusercontent.com/d/1SsOeJYGHnUe2qN4R-62hruIG84UDoOWu" alt="Logo" class="brand-logo" onerror="this.src='https://via.placeholder.com/40?text=BPI'">
+      <div class="text-white lh-sm">
+        <div class="font-display fw-bold" style="font-size:0.95rem; letter-spacing:0.3px;">BPI <span style="color:#10b981;">AL FIRDAUS</span></div>
+        <div class="text-white-50 d-none d-sm-block" style="font-size:0.65rem;">Digital Islamic Workspace</div>
+      </div>
+    </div>
 
-        <div class="d-flex align-items-center me-auto" onclick="bukaHalamanPortal()" style="cursor:pointer;">
-          <img src="https://lh3.googleusercontent.com/d/1SsOeJYGHnUe2qN4R-62hruIG84UDoOWu" alt="Logo Al Firdaus" class="logo-img me-2" onerror="this.src='https://via.placeholder.com/60?text=BPI'">
+    <!-- MUTIARA HIKMAH RUNNING TEXT (TENGAH ANTARA LOGO & JAM) -->
+    <div class="navbar-marquee-wrap d-none d-md-flex align-items-center" title="Arahkan kursor untuk menjeda">
+      <div class="navbar-marquee-track" id="navQuoteMarquee">
+        <i class="bi bi-stars text-warning me-1"></i>
+        <span class="quoteTeks">"..."</span>
+        <strong class="ms-2" style="color:#34d399;"><span class="quoteSumber"></span></strong>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <div class="text-end d-none d-lg-block lh-sm me-1">
+        <div class="text-white small rotate-box" id="boxTanggalRotasi" style="font-size:0.7rem;">
+          <span id="txtTanggalDisplay">...</span>
+        </div>
+        <div class="rotate-box" id="boxSalatRotasi" style="font-size:0.7rem; color:#fbbf24;">
+          <span id="txtSalatDisplay">Memuat salat...</span>
+        </div>
+      </div>
+      <div class="clock-pill" id="txtJamDigital">00:00:00</div>
+    </div>
+  </nav>
+
+  <!-- 1. PORTAL UTAMA (BENTO GRID) -->
+  <section id="portalPage" class="portal-container">
+    <div class="row g-3 g-md-4">
+      <!-- Hero Card -->
+      <div class="col-12 col-lg-7">
+        <div class="bento-card bento-hero h-100" onclick="bukaHalamanLoginMutabaah()">
           <div>
-            <h5 class="fw-bold mb-0 text-uppercase d-none d-sm-block" style="letter-spacing:0.5px;">BINA PRIBADI ISLAMI (BPI) AL FIRDAUS</h5>
-            <h6 class="fw-bold mb-0 text-uppercase d-block d-sm-none" style="font-size:0.85rem;">BPI AL FIRDAUS</h6>
-            <small class="text-white-50 d-none d-md-block" style="font-size:0.75rem;">Portal Ibadah, Al-Qur'an, Zikir, Materi AI & Mutaba'ah Asatiz</small>
+            <span class="badge rounded-pill mb-3 px-3 py-2" style="background:rgba(16,185,129,0.2);color:#34d399;font-size:0.72rem;">
+              <i class="bi bi-stars me-1"></i> Bina Pribadi Islami Al Firdaus
+            </span>
+            <h1 class="fw-bold mb-2" style="font-size:clamp(1.6rem, 3vw, 2.3rem); line-height:1.18;">
+              Workspace Ibadah,<br>Tilawah & Mutaba'ah
+            </h1>
+            <p class="text-white-50 small mb-0" style="max-width:440px;">
+              Portal terpadu Asatiz untuk evaluasi ibadah yaumiyah, Al-Qur'an digital, dzikir pagi-petang, serta generator materi BPI berbasis AI.
+            </p>
+          </div>
+          <div class="d-flex align-items-center justify-content-between pt-4">
+            <button type="button" class="btn btn-emerald px-4 py-2 rounded-pill">
+              Masuk Mutaba'ah <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+            <span class="small text-white-50 d-none d-sm-inline">Bandar Lampung • WIB</span>
           </div>
         </div>
-
-        <div class="text-end text-white small ms-2">
-          <div class="fw-bold text-warning" id="txtJamDigital">00:00:00 WIB</div>
-          <div id="boxTanggalRotasi" class="rotate-box small">
-            <span id="txtTanggalDisplay">...</span>
-          </div>
-          <div id="boxSalatRotasi" class="rotate-box mt-1">
-            <span id="txtSalatDisplay" class="badge bg-warning text-dark px-2 py-1"><i class="bi bi-clock-fill me-1"></i> Memuat Salat...</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTAINER UTAMA -->
-  <div class="container-fluid p-0">
-    
-    <!-- 1. BERANDA PORTAL BPI AL FIRDAUS -->
-    <div id="portalPage" class="container py-4 py-md-5" style="max-width: 1040px;">
-      <div class="text-center mb-4">
-        <h4 class="fw-bold text-success mb-1">Selamat Datang di Portal BPI Al Firdaus</h4>
-        <p class="text-muted small">Silakan pilih layanan utama BPI di bawah ini:</p>
       </div>
 
-      <div class="row g-3 justify-content-center">
-        
-        <!-- MENU 1: AL-QUR'AN DIGITAL -->
-        <div class="col-6 col-md-3">
-          <div class="portal-card" onclick="bukaModalQuran()">
-            <div class="portal-icon">
-              <i class="bi bi-journal-bookmark-fill"></i>
+      <!-- Right 3 Feature Bento Cards -->
+      <div class="col-12 col-lg-5">
+        <div class="row g-3 h-100">
+          <div class="col-6">
+            <div class="bento-card bento-quran h-100" onclick="bukaModalQuran()">
+              <div class="bento-icon-circle"><i class="bi bi-journal-bookmark-fill"></i></div>
+              <h6 class="fw-bold mb-1">Al-Qur'an</h6>
+              <p class="small text-white-50 mb-0" style="font-size:0.74rem;">Mushaf Kemenag & Utsmani Digital.</p>
             </div>
-            <h6 class="fw-bold text-success mb-1">Al-Qur'an</h6>
-            <p class="text-muted small mb-0" style="font-size:0.75rem;">Mushaf Kemenag & Utsmani Digital.</p>
           </div>
-        </div>
-
-        <!-- MENU 2: AL-MA'TSURAT -->
-        <div class="col-6 col-md-3">
-          <a href="https://almatsurat.com/" target="_blank" class="text-decoration-none">
-            <div class="portal-card">
-              <div class="portal-icon">
-                <i class="bi bi-journal-check"></i>
+          <div class="col-6">
+            <a href="https://almatsurat.com/" target="_blank" class="text-decoration-none">
+              <div class="bento-card bento-matsurat h-100">
+                <div class="bento-icon-circle"><i class="bi bi-journal-check"></i></div>
+                <h6 class="fw-bold mb-1">Al-Ma'tsurat</h6>
+                <p class="small mb-0" style="color:rgba(255,255,255,0.85);font-size:0.74rem;">Dzikir Pagi & Petang Lengkap.</p>
               </div>
-              <h6 class="fw-bold text-success mb-1">Al-Ma'tsurat</h6>
-              <p class="text-muted small mb-0" style="font-size:0.75rem;">Bacaan Zikir Pagi & Petang Lengkap.</p>
+            </a>
+          </div>
+          <div class="col-12">
+            <div class="bento-card bento-ai d-flex align-items-center justify-content-between" onclick="bukaModalMateriAI()">
+              <div>
+                <div class="bento-icon-circle mb-2"><i class="bi bi-robot"></i></div>
+                <h5 class="fw-bold mb-1">Materi BPI AI Pro</h5>
+                <p class="small text-white-50 mb-0" style="font-size:0.76rem;">Generate modul, tujuan, dalil, kisah & aplikasi karakter.</p>
+              </div>
+              <i class="bi bi-arrow-up-right-circle fs-1 opacity-75"></i>
             </div>
-          </a>
-        </div>
-
-        <!-- MENU 3: MATERI BPI AI -->
-        <div class="col-6 col-md-3">
-          <div class="portal-card" onclick="bukaModalMateriAI()">
-            <div class="portal-icon">
-              <i class="bi bi-robot"></i>
-            </div>
-            <h6 class="fw-bold text-success mb-1">Materi BPI AI</h6>
-            <p class="text-muted small mb-0" style="font-size:0.75rem;">Buat Materi BPI Otomatis + Gambar.</p>
           </div>
         </div>
-
-        <!-- MENU 4: MUTABAAH YAUMIYAH -->
-        <div class="col-6 col-md-3">
-          <div class="portal-card" onclick="bukaHalamanLoginMutabaah()">
-            <div class="portal-icon">
-              <i class="bi bi-pencil-square"></i>
-            </div>
-            <h6 class="fw-bold text-success mb-1">Mutaba'ah</h6>
-            <p class="text-muted small mb-0" style="font-size:0.75rem;">Evaluasi Ibadah, Rekap & Mini Rapor.</p>
-          </div>
-        </div>
-
       </div>
 
-      <!-- QUOTES MOTIVASI HARIAN DI HALAMAN AWAL -->
-      <div class="quote-box mt-4 mx-auto" style="max-width: 820px;">
-        <div class="d-flex align-items-center mb-1">
-          <i class="bi bi-quote fs-3 text-success me-2"></i>
-          <strong class="text-success small">Mutiara Hikmah & Motivasi Harian</strong>
+      <!-- Full-width Mutaba'ah Card -->
+      <div class="col-12">
+        <div class="bento-card bento-mutabaah d-flex align-items-center justify-content-between" onclick="bukaHalamanLoginMutabaah()">
+          <div>
+            <div class="bento-icon-circle mb-2"><i class="bi bi-clipboard2-check-fill"></i></div>
+            <h5 class="fw-bold mb-1">Portal Mutaba'ah Yaumiyah</h5>
+            <p class="small text-muted mb-0">Evaluasi ibadah, grafik capaian, rekapitulasi, presensi digital, jurnal muhasabah, kalkulator zakat & mini rapor.</p>
+          </div>
+          <i class="bi bi-arrow-up-right-circle-fill fs-1" style="color:#10b981;"></i>
         </div>
-        <p class="quoteTeks fst-italic mb-1 text-dark small">"..."</p>
-        <small class="quoteSumber fw-bold text-secondary" style="font-size:0.75rem;"></small>
       </div>
 
-    </div>
-
-    <!-- 2. HALAMAN LOGIN MUTABAAH -->
-    <div id="loginCard" class="container py-5 hidden-section" style="max-width: 440px;">
-      <div class="card card-custom">
-        <div class="card-body p-4">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="fw-bold text-success mb-0"><i class="bi bi-shield-lock-fill me-1"></i>Login Mutaba'ah</h5>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="bukaHalamanPortal()"><i class="bi bi-house-door me-1"></i>Beranda</button>
+      <!-- Utility Bento Row -->
+      <div class="col-12 col-md-4">
+        <div class="bento-card bento-utility d-flex align-items-center gap-3" onclick="bukaModalTasbih()">
+          <div class="bento-icon-circle mb-0 flex-shrink-0"><i class="bi bi-hand-index-thumb-fill"></i></div>
+          <div>
+            <h6 class="fw-bold mb-0">Tasbih Digital</h6>
+            <small class="text-muted">Penghitung dzikir harian</small>
           </div>
-          <p class="text-muted small mb-4">Masukkan Username dan PIN Anda untuk mengakses evaluasi.</p>
-          <form id="loginForm" onsubmit="prosesLogin(); return false;">
-            <div class="mb-3">
-              <label class="form-label fw-bold small">Username</label>
-              <input type="text" id="loginUsername" class="form-control" placeholder="Username Anda" required>
-            </div>
-            <div class="mb-3">
-              <label class="form-label fw-bold small">PIN Keamanan</label>
-              <input type="password" id="loginPin" class="form-control" placeholder="PIN 4-6 angka" maxlength="6" required>
-            </div>
-            <div class="d-grid gap-2 mt-4">
-              <button type="submit" id="btnLogin" class="btn btn-success btn-lg">Masuk Mutaba'ah</button>
-              <button type="button" class="btn btn-outline-primary" onclick="bukaModalRegistrasi()"><i class="bi bi-person-plus-fill me-1"></i>Buat Akun Baru (Registrasi)</button>
-            </div>
-          </form>
-          <div id="loginAlert" class="mt-3"></div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="bento-card bento-utility d-flex align-items-center gap-3" onclick="bukaModalJadwalSalat()">
+          <div class="bento-icon-circle mb-0 flex-shrink-0" style="background:#fef3c7;color:#d97706;"><i class="bi bi-clock-history"></i></div>
+          <div>
+            <h6 class="fw-bold mb-0">Jadwal Salat</h6>
+            <small class="text-muted">Waktu 5 waktu & imsak</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="bento-card bento-utility d-flex align-items-center gap-3" onclick="bukaModalPuasaSunnah()">
+          <div class="bento-icon-circle mb-0 flex-shrink-0" style="background:#e0e7ff;color:#4f46e5;"><i class="bi bi-moon-stars-fill"></i></div>
+          <div>
+            <h6 class="fw-bold mb-0">Info Puasa Sunnah</h6>
+            <small class="text-muted">Senin-Kamis & Ayyamul Bidh</small>
+          </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- 3. DASHBOARD APLIKASI MUTABAAH -->
-    <div id="mainContent" class="app-layout hidden-section">
-      
-      <!-- DESKTOP SIDEBAR -->
-      <div class="sidebar-desktop py-3">
-        <div class="px-3 mb-3 pb-3 border-bottom border-white-50 text-center">
-          <i class="bi bi-person-circle fs-2 text-warning"></i>
-          <div class="fw-bold mt-1 text-truncate" id="lblNamaDesktop">...</div>
-          <span class="badge bg-warning text-dark" id="lblRoleDesktop">...</span>
+  <!-- 2. HALAMAN LOGIN (SPLIT SCREEN) -->
+  <section id="loginCard" class="login-split-wrap hidden-section">
+    <div class="login-split-card row g-0">
+      <div class="col-lg-5 login-visual-side d-none d-lg-flex">
+        <div>
+          <span class="badge rounded-pill px-3 py-2 mb-3" style="background:rgba(16,185,129,0.2);color:#34d399;">BPI Al Firdaus</span>
+          <h3 class="fw-bold mb-3">Istiqamah dalam Amal, Terukur dalam Evaluasi.</h3>
+          <p class="text-white-50 small">Masuk ke ruang kerja Mutaba'ah Yaumiyah untuk mencatat ibadah harian, memantau grafik perkembangan, dan mencetak mini rapor.</p>
         </div>
-        <div class="nav flex-column nav-custom" role="tablist">
-          <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#pills-form"><i class="bi bi-pencil-square me-2"></i>Isi Mutaba'ah</button>
-          <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#pills-target"><i class="bi bi-sliders me-2"></i>Target Saya</button>
-          <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#pills-chart" onclick="muatGrafikDanRiwayat();"><i class="bi bi-graph-up-arrow me-2"></i>Grafik & Riwayat</button>
-          <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#pills-rekap" onclick="muatRekap();"><i class="bi bi-table me-2"></i>Rekapitulasi</button>
-          <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#pills-rapor" onclick="muatMiniRapor();"><i class="bi bi-file-earmark-medical-fill me-2"></i>Mini Rapor</button>
-          
-          <button class="nav-link text-start text-warning d-none" id="btnPresensiDesktop" data-bs-toggle="pill" data-bs-target="#pills-presensi" onclick="muatPresensiPage();"><i class="bi bi-card-checklist me-2"></i>Daftar Hadir Digital</button>
-          <button class="nav-link text-start text-warning d-none" id="btnKelolaAkunDesktop" data-bs-toggle="pill" data-bs-target="#pills-akun" onclick="muatKelolaAkun();"><i class="bi bi-people-fill me-2"></i>Kelola Akun</button>
+        <div class="small text-white-50">
+          <i class="bi bi-shield-check text-success me-1"></i> Terintegrasi aman dengan database cloud.
         </div>
-        <div class="px-3 mt-4 pt-3 border-top border-white-50 d-grid">
-          <button class="btn btn-sm btn-outline-light mb-2" onclick="bukaHalamanPortal()"><i class="bi bi-house-door me-1"></i>Ke Beranda BPI</button>
-          <button class="btn btn-sm btn-outline-danger" onclick="logout()"><i class="bi bi-box-arrow-right me-1"></i>Keluar</button>
+      </div>
+      <div class="col-12 col-lg-7 p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 class="fw-bold mb-0">Login Mutaba'ah</h4>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="bukaHalamanPortal()">
+            <i class="bi bi-house-door me-1"></i>Beranda
+          </button>
+        </div>
+        <form id="loginForm" onsubmit="prosesLogin(); return false;">
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Username</label>
+            <input type="text" id="loginUsername" class="form-control form-control-lg rounded-3 bg-light border-0" placeholder="Masukkan username Anda" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label small fw-bold">PIN Keamanan</label>
+            <input type="password" id="loginPin" class="form-control form-control-lg rounded-3 bg-light border-0" placeholder="4–6 angka" maxlength="6" required>
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" id="btnLogin" class="btn btn-emerald btn-lg py-3">Masuk Mutaba'ah</button>
+            <button type="button" class="btn btn-light rounded-3 py-2 fw-semibold" onclick="bukaModalRegistrasi()">
+              <i class="bi bi-person-plus-fill text-success me-1"></i>Buat Akun Baru (Registrasi)
+            </button>
+          </div>
+        </form>
+        <div id="loginAlert" class="mt-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DASHBOARD WORKSPACE -->
+  <section id="mainContent" class="workspace-container hidden-section">
+    <div class="row g-4" id="workspaceRow">
+
+      <!-- Desktop Dark Rounded Sidebar (Collapsible) -->
+      <div class="col-lg-3 d-none d-lg-block" id="sidebarCol">
+        <div class="dash-sidebar">
+          <div class="d-flex justify-content-end mb-2">
+            <button type="button" class="btn btn-sm btn-outline-light rounded-circle" style="width:32px;height:32px;padding:0;" onclick="toggleSidebarCollapse()" title="Ciutkan / Perlebar Menu">
+              <i class="bi bi-chevron-left" id="sidebarToggleIcon"></i>
+            </button>
+          </div>
+          <div class="text-center pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-2" style="width:52px;height:52px;background:rgba(16,185,129,0.2);color:#34d399;">
+              <i class="bi bi-person-fill fs-2"></i>
+            </div>
+            <div class="sidebar-user-meta">
+              <div class="fw-bold text-truncate px-2" id="lblNamaDesktop">...</div>
+              <span class="badge rounded-pill mt-1" style="background:#f59e0b;color:#0f172a;font-size:0.7rem;" id="lblRoleDesktop">...</span>
+            </div>
+          </div>
+
+          <div class="nav flex-column dash-nav" role="tablist">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pills-form" title="Isi Mutaba'ah"><i class="bi bi-pencil-square"></i><span class="sidebar-label">Isi Mutaba'ah</span></button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-target" title="Target Saya"><i class="bi bi-sliders"></i><span class="sidebar-label">Target Saya</span></button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-chart" onclick="muatGrafikDanRiwayat();" title="Grafik & Riwayat"><i class="bi bi-graph-up-arrow"></i><span class="sidebar-label">Grafik & Riwayat</span></button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-rekap" onclick="muatRekap();" title="Rekapitulasi"><i class="bi bi-table"></i><span class="sidebar-label">Rekapitulasi</span></button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-rapor" onclick="muatMiniRapor();" title="Mini Rapor"><i class="bi bi-file-earmark-medical-fill"></i><span class="sidebar-label">Mini Rapor</span></button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-jurnal" onclick="muatJurnalMuhasabah();" title="Jurnal Muhasabah"><i class="bi bi-journal-richtext"></i><span class="sidebar-label">Jurnal Muhasabah</span></button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-zakat" title="Kalkulator Zakat"><i class="bi bi-calculator-fill"></i><span class="sidebar-label">Kalkulator Zakat</span></button>
+            <button class="nav-link text-warning d-none" id="btnPresensiDesktop" data-bs-toggle="pill" data-bs-target="#pills-presensi" onclick="muatPresensiPage();" title="Daftar Hadir"><i class="bi bi-card-checklist"></i><span class="sidebar-label">Daftar Hadir</span></button>
+            <button class="nav-link text-warning d-none" id="btnKelolaAkunDesktop" data-bs-toggle="pill" data-bs-target="#pills-akun" onclick="muatKelolaAkun();" title="Kelola Akun"><i class="bi bi-people-fill"></i><span class="sidebar-label">Kelola Akun</span></button>
+          </div>
+
+          <div class="pt-3 mt-4 border-top border-secondary border-opacity-25 d-grid gap-2 dash-sidebar-actions">
+            <button class="btn btn-sm btn-outline-light rounded-pill py-2" onclick="bukaHalamanPortal()" title="Beranda BPI"><i class="bi bi-house-door"></i><span class="sidebar-label ms-1">Beranda BPI</span></button>
+            <button class="btn btn-sm btn-danger rounded-pill py-2" onclick="logout()" title="Keluar"><i class="bi bi-box-arrow-right"></i><span class="sidebar-label ms-1">Keluar</span></button>
+          </div>
         </div>
       </div>
 
-      <!-- MOBILE OFFCANVAS SIDEBAR -->
-      <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="sidebarOffcanvas" style="width: 270px; background-color: var(--primary-green) !important;">
-        <div class="offcanvas-header border-bottom border-white-50">
-          <h6 class="offcanvas-title fw-bold text-warning"><i class="bi bi-list me-2"></i>Menu Mutaba'ah</h6>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
-        </div>
-        <div class="offcanvas-body p-0">
-          <div class="p-3 border-bottom border-white-50 text-center">
-            <i class="bi bi-person-circle fs-2 text-warning"></i>
-            <div class="fw-bold mt-1 text-truncate" id="lblNamaMobile">...</div>
-            <span class="badge bg-warning text-dark" id="lblRoleMobile">...</span>
-          </div>
-          <div class="nav flex-column nav-custom" role="tablist">
-            <button class="nav-link active text-start" data-bs-toggle="pill" data-bs-target="#pills-form" data-bs-dismiss="offcanvas"><i class="bi bi-pencil-square me-2"></i>Isi Mutaba'ah</button>
-            <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#pills-target" data-bs-dismiss="offcanvas"><i class="bi bi-sliders me-2"></i>Target Saya</button>
-            <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#pills-chart" data-bs-dismiss="offcanvas" onclick="muatGrafikDanRiwayat();"><i class="bi bi-graph-up-arrow me-2"></i>Grafik & Riwayat</button>
-            <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#pills-rekap" data-bs-dismiss="offcanvas" onclick="muatRekap();"><i class="bi bi-table me-2"></i>Rekapitulasi</button>
-            <button class="nav-link text-start" data-bs-toggle="pill" data-bs-target="#pills-rapor" data-bs-dismiss="offcanvas" onclick="muatMiniRapor();"><i class="bi bi-file-earmark-medical-fill me-2"></i>Mini Rapor</button>
-            <button class="nav-link text-start text-warning d-none" id="btnPresensiMobile" data-bs-toggle="pill" data-bs-target="#pills-presensi" data-bs-dismiss="offcanvas" onclick="muatPresensiPage();"><i class="bi bi-card-checklist me-2"></i>Daftar Hadir Digital</button>
-            <button class="nav-link text-start text-warning d-none" id="btnKelolaAkunMobile" data-bs-toggle="pill" data-bs-target="#pills-akun" data-bs-dismiss="offcanvas" onclick="muatKelolaAkun();"><i class="bi bi-people-fill me-2"></i>Kelola Akun</button>
-          </div>
-          <div class="p-3 mt-4 border-top border-white-50 d-grid">
-            <button class="btn btn-sm btn-outline-light mb-2" onclick="bukaHalamanPortal()" data-bs-dismiss="offcanvas"><i class="bi bi-house-door me-1"></i>Ke Beranda BPI</button>
-            <button class="btn btn-sm btn-outline-danger" onclick="logout()" data-bs-dismiss="offcanvas"><i class="bi bi-box-arrow-right me-1"></i>Keluar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- KONTEN UTAMA MUTABAAH -->
-      <div class="main-wrapper">
+      <!-- Main Workspace Panel -->
+      <div class="col-12 col-lg-9" id="contentCol">
         <div class="tab-content">
-          
+
           <!-- TAB 1: ISI MUTABAAH -->
           <div class="tab-pane fade show active" id="pills-form">
-            <div class="card card-custom">
-              <div class="card-body p-3 p-md-4">
-                <form id="mutabaahForm" onsubmit="prosesKirimMutabaah(this); return false;">
-                  <input type="hidden" name="username" id="hiddenUsername">
-                  <input type="hidden" name="pinAsatiz" id="hiddenPin">
-                  <input type="hidden" name="totalTargetIdeal" id="hiddenTargetTotal" value="163">
-
-                  <div class="mb-3">
-                    <label class="form-label fw-bold small"><i class="bi bi-calendar-week me-1"></i>Pekan / Periode Pengisian</label>
-                    <input type="text" name="pekan" class="form-control form-control-sm" placeholder="Contoh: Pekan 1 (September)" required>
-                  </div>
-
-                  <h6 class="section-header"><i class="bi bi-journal-check me-2"></i>A. IBADAH</h6>
-                  <div class="row" id="containerIbadah"></div>
-
-                  <h6 class="section-header mt-3"><i class="bi bi-heart-fill me-2"></i>B. AKHLAK DAN MUAMALAH</h6>
-                  <div class="row" id="containerAkhlak"></div>
-
-                  <div class="d-grid gap-2 mt-4">
-                    <button type="submit" id="btnSubmit" class="btn btn-success btn-lg">Kirim Data Mutaba'ah</button>
-                  </div>
-                </form>
-                <div id="submitAlert" class="mt-3"></div>
+            <div class="workspace-panel">
+              <div class="panel-title-bar">
+                <div>
+                  <h4 class="fw-bold mb-0">Isi Mutaba'ah Yaumiyah</h4>
+                  <small class="text-muted">Catat capaian ibadah & akhlak pekanan Anda.</small>
+                </div>
               </div>
+
+              <div class="row g-2 mb-4">
+                <div class="col-4"><div class="kpi-card text-center"><div class="small text-muted">Target Total</div><div class="fw-bold fs-5 text-success" id="kpiTarget">163</div></div></div>
+                <div class="col-4"><div class="kpi-card text-center"><div class="small text-muted">Role</div><div class="fw-bold fs-6 text-dark mt-1" id="kpiRole">-</div></div></div>
+                <div class="col-4"><div class="kpi-card text-center"><div class="small text-muted">Kelas</div><div class="fw-bold fs-6 text-dark mt-1" id="kpiKelas">-</div></div></div>
+              </div>
+
+              <form id="mutabaahForm" onsubmit="prosesKirimMutabaah(this); return false;">
+                <input type="hidden" name="username" id="hiddenUsername">
+                <input type="hidden" name="pinAsatiz" id="hiddenPin">
+                <input type="hidden" name="totalTargetIdeal" id="hiddenTargetTotal" value="163">
+                <input type="hidden" name="pekan" id="hiddenPekanValue" value="">
+
+                <div class="mb-4 p-3 rounded-4 bg-light border">
+                  <label class="form-label fw-bold small mb-2"><i class="bi bi-calendar-week text-success me-1"></i>Periode Pengisian (Pilih Tahun, Bulan & Pekan)</label>
+                  <div class="row g-2">
+                    <div class="col-4">
+                      <select id="selTahun" class="form-select bg-white rounded-3" onchange="updatePekanValue()"></select>
+                    </div>
+                    <div class="col-4">
+                      <select id="selBulan" class="form-select bg-white rounded-3" onchange="updatePekanValue()">
+                        <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option>
+                        <option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option>
+                        <option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option>
+                        <option value="Oktober">Oktober</option><option value="November">November</option><option value="Desember">Desember</option>
+                      </select>
+                    </div>
+                    <div class="col-4">
+                      <select id="selPekan" class="form-select bg-white rounded-3" onchange="updatePekanValue()">
+                        <option value="Pekan 1">Pekan 1</option>
+                        <option value="Pekan 2">Pekan 2</option>
+                        <option value="Pekan 3">Pekan 3</option>
+                        <option value="Pekan 4">Pekan 4</option>
+                        <option value="Pekan 5">Pekan 5</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <h6 class="fw-bold text-success mb-3"><i class="bi bi-journal-check me-2"></i>A. IBADAH</h6>
+                <div class="row" id="containerIbadah"></div>
+
+                <h6 class="fw-bold text-success mt-4 mb-3"><i class="bi bi-heart-fill me-2"></i>B. AKHLAK & MUAMALAH</h6>
+                <div class="row" id="containerAkhlak"></div>
+
+                <div class="d-grid mt-4">
+                  <button type="submit" id="btnSubmit" class="btn btn-emerald btn-lg py-3">Kirim Data Mutaba'ah</button>
+                </div>
+              </form>
+              <div id="submitAlert" class="mt-3"></div>
             </div>
           </div>
 
           <!-- TAB 2: TARGET SAYA -->
           <div class="tab-pane fade" id="pills-target">
-            <div class="card card-custom p-3 p-md-4">
-              <h6 class="section-header mb-3"><i class="bi bi-sliders me-2"></i>Pengaturan Target Pribadi</h6>
-              <p class="text-muted small mb-3">Sesuaikan target amalan Anda. Target ini akan menjadi dasar persentase capaian mutaba'ah Anda.</p>
+            <div class="workspace-panel">
+              <div class="panel-title-bar"><h4 class="fw-bold mb-0">Pengaturan Target Pribadi</h4></div>
               <form id="targetForm" onsubmit="prosesSimpanTarget(); return false;">
                 <div class="row" id="containerTargetInputs"></div>
-                <button type="submit" class="btn btn-warning text-dark fw-bold mt-2"><i class="bi bi-save me-1"></i>Simpan Target Baru</button>
+                <button type="submit" class="btn btn-emerald px-4 py-2 mt-3"><i class="bi bi-save me-1"></i>Simpan Target Baru</button>
               </form>
               <div id="targetAlert" class="mt-3"></div>
             </div>
@@ -411,87 +707,67 @@
 
           <!-- TAB 3: GRAFIK & RIWAYAT -->
           <div class="tab-pane fade" id="pills-chart">
-            <div class="card card-custom p-3 p-md-4">
-              <h6 class="section-header mb-3"><i class="bi bi-graph-up-arrow me-2"></i>Grafik Persentase Capaian Ibadah</h6>
-              <div class="mb-4" style="position: relative; height:240px;">
+            <div class="workspace-panel">
+              <div class="panel-title-bar"><h4 class="fw-bold mb-0">Grafik & Riwayat Capaian</h4></div>
+              <div class="mb-4 p-3 rounded-4 border bg-light" style="position: relative; height:280px;">
                 <canvas id="myChart"></canvas>
               </div>
-
-              <h6 class="section-header mb-3"><i class="bi bi-table me-2"></i>Tabel Isian Setiap Pekan</h6>
-              <div class="table-responsive mb-4">
-                <table class="table table-striped table-hover border align-middle small">
-                  <thead class="table-success">
-                    <tr>
-                      <th>No</th>
-                      <th>Waktu Input</th>
-                      <th>Pekan</th>
-                      <th class="text-center">Skor</th>
-                      <th class="text-center">Persentase</th>
-                    </tr>
+              <div class="table-toolbar">
+                <div class="table-search-group">
+                  <i class="bi bi-search"></i>
+                  <input type="text" class="form-control form-control-sm rounded-pill" id="searchRiwayat" placeholder="Cari riwayat..." oninput="applyTableTools('tabelRiwayatBody', 'searchRiwayat', 'pageSizeRiwayat', 'pageInfoRiwayat')">
+                </div>
+                <div class="d-flex align-items-center gap-2 small">
+                  <span class="text-muted">Tampilkan:</span>
+                  <select id="pageSizeRiwayat" class="form-select form-select-sm rounded-pill" style="width:auto;" onchange="applyTableTools('tabelRiwayatBody', 'searchRiwayat', 'pageSizeRiwayat', 'pageInfoRiwayat')">
+                    <option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option>
+                  </select>
+                  <span class="text-muted" id="pageInfoRiwayat"></span>
+                </div>
+              </div>
+              <div class="table-responsive rounded-4 border mb-4">
+                <table class="table table-modern table-hover align-middle small mb-0">
+                  <thead>
+                    <tr><th>No</th><th>Waktu Input</th><th>Pekan</th><th class="text-center">Skor</th><th class="text-center">Persentase</th></tr>
                   </thead>
-                  <tbody id="tabelRiwayatBody">
-                    <tr><td colspan="5" class="text-center text-muted">Memuat data...</td></tr>
-                  </tbody>
+                  <tbody id="tabelRiwayatBody"><tr><td colspan="5" class="text-center text-muted py-4">Memuat data...</td></tr></tbody>
                 </table>
               </div>
-
-              <h6 class="section-header mb-3"><i class="bi bi-arrow-down-up me-2"></i>Rangkuman Kesimpulan Tren</h6>
-              <div id="boxKesimpulan" class="mb-4"></div>
-
-              <!-- BLOK QUOTES MOTIVASI HARIAN -->
-              <div class="quote-box mt-3">
-                <div class="d-flex align-items-center mb-1">
-                  <i class="bi bi-quote fs-3 text-success me-2"></i>
-                  <strong class="text-success small">Mutiara Hikmah & Motivasi Harian</strong>
-                </div>
-                <p class="quoteTeks fst-italic mb-1 text-dark small">"..."</p>
-                <small class="quoteSumber fw-bold text-secondary" style="font-size:0.75rem;"></small>
-              </div>
-
+              <div id="boxKesimpulan"></div>
             </div>
           </div>
 
           <!-- TAB 4: REKAPITULASI -->
           <div class="tab-pane fade" id="pills-rekap">
-            <div class="card card-custom p-3 p-md-4">
-              <h6 class="section-header mb-3"><i class="bi bi-table me-2"></i>Rekapitulasi Mutaba'ah</h6>
+            <div class="workspace-panel">
+              <div class="panel-title-bar">
+                <h4 class="fw-bold mb-0">Rekapitulasi Mutaba'ah</h4>
+                <button class="btn btn-sm btn-dark-pill px-3" onclick="exportRekapCSV()"><i class="bi bi-download me-1"></i>Export CSV</button>
+              </div>
               <div class="row g-2 mb-3">
-                <div class="col-md-4">
-                  <label class="form-label small fw-bold">Filter Kelas</label>
-                  <select id="filterKelas" class="form-select form-select-sm" onchange="muatRekap()">
-                    <option value="SEMUA">Semua Kelas</option>
-                  </select>
+                <div class="col-md-4"><label class="form-label small fw-bold">Filter Kelas</label><select id="filterKelas" class="form-select rounded-3" onchange="muatRekap()"><option value="SEMUA">Semua Kelas</option></select></div>
+                <div class="col-md-4"><label class="form-label small fw-bold">Filter Pembina</label><select id="filterPembina" class="form-select rounded-3" onchange="muatRekap()"><option value="SEMUA">Semua Pembina</option></select></div>
+                <div class="col-md-4"><label class="form-label small fw-bold">Filter Asatiz</label><select id="filterUsername" class="form-select rounded-3" onchange="muatRekap()"><option value="SEMUA">Semua Asatiz</option></select></div>
+              </div>
+              <div class="table-toolbar">
+                <div class="table-search-group">
+                  <i class="bi bi-search"></i>
+                  <input type="text" class="form-control form-control-sm rounded-pill" id="searchRekap" placeholder="Cari nama / kelas / pekan..." oninput="applyTableTools('tabelRekapBody', 'searchRekap', 'pageSizeRekap', 'pageInfoRekap')">
                 </div>
-                <div class="col-md-4">
-                  <label class="form-label small fw-bold">Filter Pembina</label>
-                  <select id="filterPembina" class="form-select form-select-sm" onchange="muatRekap()">
-                    <option value="SEMUA">Semua Pembina</option>
+                <div class="d-flex align-items-center gap-2 small">
+                  <span class="text-muted">Tampilkan:</span>
+                  <select id="pageSizeRekap" class="form-select form-select-sm rounded-pill" style="width:auto;" onchange="applyTableTools('tabelRekapBody', 'searchRekap', 'pageSizeRekap', 'pageInfoRekap')">
+                    <option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option>
                   </select>
-                </div>
-                <div class="col-md-4">
-                  <label class="form-label small fw-bold">Filter Asatiz</label>
-                  <select id="filterUsername" class="form-select form-select-sm" onchange="muatRekap()">
-                    <option value="SEMUA">Semua Asatiz</option>
-                  </select>
+                  <span class="text-muted" id="pageInfoRekap"></span>
                 </div>
               </div>
-
-              <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle small">
-                  <thead class="table-success">
-                    <tr>
-                      <th>Nama Asatiz</th>
-                      <th>Role</th>
-                      <th>Kelas</th>
-                      <th>Pembina</th>
-                      <th>Pekan</th>
-                      <th class="text-center">Skor</th>
-                      <th class="text-center">Persentase</th>
-                    </tr>
+              <div class="table-responsive rounded-4 border">
+                <table class="table table-modern table-hover align-middle small mb-0">
+                  <thead>
+                    <tr><th>Nama</th><th>Role</th><th>Kelas</th><th>Pembina</th><th>Pekan</th><th class="text-center">Skor</th><th class="text-center">%</th></tr>
                   </thead>
-                  <tbody id="tabelRekapBody">
-                    <tr><td colspan="7" class="text-center text-muted">Pilih filter atau muat data...</td></tr>
-                  </tbody>
+                  <tbody id="tabelRekapBody"><tr><td colspan="7" class="text-center text-muted py-4">Pilih filter...</td></tr></tbody>
                 </table>
               </div>
             </div>
@@ -499,178 +775,150 @@
 
           <!-- TAB 5: MINI RAPOR -->
           <div class="tab-pane fade" id="pills-rapor">
-            <div class="card card-custom p-3 p-md-4">
-              <h6 class="section-header mb-3"><i class="bi bi-file-earmark-medical-fill me-2"></i>Mini Rapor Mutaba'ah</h6>
-              
-              <div class="row g-2 mb-3">
-                <div class="col-md-6">
-                  <label class="form-label small fw-bold">Pilih Periode Rapor</label>
-                  <select id="raporPeriode" class="form-select form-select-sm" onchange="muatMiniRapor()">
-                    <option value="2PEKAN">Per 2 Pekan</option>
-                    <option value="TRIWULAN">Per 3 Bulan (Triwulan)</option>
-                    <option value="SEMESTER">Per Semester</option>
-                  </select>
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label small fw-bold">Pilih Asatiz</label>
-                  <select id="raporUsername" class="form-select form-select-sm" onchange="muatMiniRapor()">
-                    <option value="SEMUA">Asatiz Saya</option>
-                  </select>
-                </div>
+            <div class="workspace-panel">
+              <div class="panel-title-bar">
+                <h4 class="fw-bold mb-0">Mini Rapor Mutaba'ah</h4>
+                <button class="btn btn-sm btn-emerald px-3" onclick="window.print()"><i class="bi bi-printer me-1"></i>Cetak</button>
               </div>
-
-              <div id="areaMiniRapor" class="rapor-card mb-3">
-                <div class="text-center border-bottom pb-2 mb-3">
-                  <h6 class="fw-bold text-success mb-0">MINI RAPOR MUTABAAH YAUMIYAH</h6>
-                  <small class="text-muted" style="font-size:0.75rem;">Laporan Evaluasi Karakter & Ibadah Asatiz Al Firdaus</small>
+              <div class="row g-2 mb-3">
+                <div class="col-md-6"><label class="form-label small fw-bold">Periode</label><select id="raporPeriode" class="form-select rounded-3" onchange="muatMiniRapor()"><option value="2PEKAN">Per 2 Pekan</option><option value="TRIWULAN">Per 3 Bulan</option><option value="SEMESTER">Per Semester</option></select></div>
+                <div class="col-md-6"><label class="form-label small fw-bold">Asatiz</label><select id="raporUsername" class="form-select rounded-3" onchange="muatMiniRapor()"><option value="SEMUA">Asatiz Saya</option></select></div>
+              </div>
+              <div class="p-4 rounded-4 border bg-light">
+                <div class="row small mb-3">
+                  <div class="col-6"><strong>Nama:</strong> <span id="rNama">-</span><br><strong>Role:</strong> <span id="rRole">-</span></div>
+                  <div class="col-6 text-end"><strong>Kelas:</strong> <span id="rKelas">-</span><br><strong>Pembina:</strong> <span id="rPembina">-</span></div>
                 </div>
-                
-                <div class="row small mb-2">
-                  <div class="col-6">
-                    <div><strong>Nama:</strong> <span id="rNama">-</span></div>
-                    <div><strong>Role:</strong> <span id="rRole">-</span></div>
+                <div class="table-toolbar">
+                  <div class="table-search-group">
+                    <i class="bi bi-search"></i>
+                    <input type="text" class="form-control form-control-sm rounded-pill bg-white" id="searchRapor" placeholder="Cari periode / predikat..." oninput="applyTableTools('rTabelBody', 'searchRapor', 'pageSizeRapor', 'pageInfoRapor')">
                   </div>
-                  <div class="col-6 text-end">
-                    <div><strong>Kelas:</strong> <span id="rKelas">-</span></div>
-                    <div><strong>Pembina:</strong> <span id="rPembina">-</span></div>
+                  <div class="d-flex align-items-center gap-2 small">
+                    <span class="text-muted">Tampilkan:</span>
+                    <select id="pageSizeRapor" class="form-select form-select-sm rounded-pill bg-white" style="width:auto;" onchange="applyTableTools('rTabelBody', 'searchRapor', 'pageSizeRapor', 'pageInfoRapor')">
+                      <option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option>
+                    </select>
+                    <span class="text-muted" id="pageInfoRapor"></span>
                   </div>
                 </div>
-
-                <div class="table-responsive">
-                  <table class="table table-bordered table-sm text-center align-middle small">
-                    <thead class="table-success">
-                      <tr>
-                        <th>Periode</th>
-                        <th>Skor</th>
-                        <th>Persentase</th>
-                        <th>Predikat</th>
-                      </tr>
-                    </thead>
-                    <tbody id="rTabelBody">
-                      <tr><td colspan="4" class="text-muted">Pilih filter untuk menampilkan Rapor.</td></tr>
-                    </tbody>
+                <div class="table-responsive rounded-3 border bg-white">
+                  <table class="table table-modern table-sm text-center align-middle small mb-0">
+                    <thead><tr><th>Periode</th><th>Skor</th><th>Persentase</th><th>Predikat</th></tr></thead>
+                    <tbody id="rTabelBody"><tr><td colspan="4" class="text-muted py-3">Belum ada data.</td></tr></tbody>
                   </table>
                 </div>
               </div>
+            </div>
+          </div>
 
-              <button class="btn btn-outline-success btn-sm w-100" onclick="window.print()"><i class="bi bi-printer me-1"></i>Cetak Mini Rapor</button>
+          <!-- TAB: JURNAL MUHASABAH -->
+          <div class="tab-pane fade" id="pills-jurnal">
+            <div class="workspace-panel">
+              <div class="panel-title-bar"><h4 class="fw-bold mb-0">Jurnal Muhasabah Pribadi</h4></div>
+              <form onsubmit="simpanJurnalMuhasabah(); return false;" class="mb-4">
+                <textarea id="inputJurnal" class="form-control rounded-4 bg-light mb-2" rows="3" placeholder="Tulis refleksi, evaluasi diri, atau doa hari ini..." required></textarea>
+                <button type="submit" class="btn btn-emerald px-4"><i class="bi bi-plus-circle me-1"></i>Simpan Catatan</button>
+              </form>
+              <div id="listJurnalContainer" class="d-flex flex-column gap-2"></div>
+            </div>
+          </div>
+
+          <!-- TAB: KALKULATOR ZAKAT -->
+          <div class="tab-pane fade" id="pills-zakat">
+            <div class="workspace-panel">
+              <div class="panel-title-bar"><h4 class="fw-bold mb-0">Kalkulator Zakat Profesi & Mal</h4></div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-bold">Total Penghasilan / Harta (Rp)</label>
+                  <input type="number" id="zakatInput" class="form-control form-control-lg rounded-3 bg-light" placeholder="Contoh: 10000000" oninput="hitungZakat()">
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                  <div class="w-100 p-3 rounded-4" style="background:var(--emerald-soft);border:1px solid #a7f3d0;">
+                    <div class="small text-muted">Zakat Wajib (2,5%):</div>
+                    <div class="fw-bold fs-4 text-success" id="zakatOutput">Rp 0</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
           <!-- TAB 6: DAFTAR HADIR DIGITAL -->
           <div class="tab-pane fade" id="pills-presensi">
-            <div class="card card-custom p-3 p-md-4">
-              <h6 class="section-header mb-3"><i class="bi bi-card-checklist me-2"></i>Daftar Hadir Peserta Digital</h6>
-              
-              <ul class="nav nav-tabs mb-3" id="presensiTab" role="tablist">
-                <li class="nav-item">
-                  <button class="nav-link active small fw-bold text-success" id="subtab-isi-presensi" data-bs-toggle="tab" data-bs-target="#sub-isi-presensi">Isi Presensi</button>
-                </li>
-                <li class="nav-item">
-                  <button class="nav-link small fw-bold text-success" id="subtab-rekap-presensi" data-bs-toggle="tab" data-bs-target="#sub-rekap-presensi" onclick="muatTabelRekapPresensi()">Rekap Daftar Hadir</button>
-                </li>
+            <div class="workspace-panel">
+              <div class="panel-title-bar"><h4 class="fw-bold mb-0">Daftar Hadir Digital</h4></div>
+              <ul class="nav nav-pills mb-3 gap-2">
+                <li class="nav-item"><button class="nav-link active btn-sm rounded-pill" data-bs-toggle="tab" data-bs-target="#sub-isi-presensi">Isi Presensi</button></li>
+                <li class="nav-item"><button class="nav-link btn-sm rounded-pill" data-bs-toggle="tab" data-bs-target="#sub-rekap-presensi" onclick="muatTabelRekapPresensi()">Rekap Presensi</button></li>
               </ul>
-
               <div class="tab-content">
                 <div class="tab-pane fade show active" id="sub-isi-presensi">
-                  <form id="formPresensiDigital" onsubmit="prosesSimpanPresensi(); return false;">
+                  <form onsubmit="prosesSimpanPresensi(); return false;">
                     <div class="row g-2 mb-3">
-                      <div class="col-6 col-md-3">
-                        <label class="form-label small fw-bold">Hari</label>
-                        <select id="presHari" class="form-select form-select-sm" required>
-                          <option value="Senin">Senin</option>
-                          <option value="Selasa">Selasa</option>
-                          <option value="Rabu">Rabu</option>
-                          <option value="Kamis">Kamis</option>
-                          <option value="Jumat">Jumat</option>
-                          <option value="Sabtu">Sabtu</option>
-                          <option value="Minggu">Minggu</option>
-                        </select>
-                      </div>
-                      <div class="col-6 col-md-4">
-                        <label class="form-label small fw-bold">Tanggal</label>
-                        <input type="date" id="presTanggal" class="form-control form-control-sm" required>
-                      </div>
-                      <div class="col-12 col-md-5">
-                        <label class="form-label small fw-bold">Kelompok / Kelas</label>
-                        <input type="text" id="presKelas" class="form-control form-control-sm" placeholder="Contoh: Halqah Utsman / Kelas 7A">
-                      </div>
+                      <div class="col-6 col-md-3"><select id="presHari" class="form-select rounded-3"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option><option>Minggu</option></select></div>
+                      <div class="col-6 col-md-4"><input type="date" id="presTanggal" class="form-control rounded-3" required></div>
+                      <div class="col-12 col-md-5"><input type="text" id="presKelas" class="form-control rounded-3" placeholder="Kelas / Halqah"></div>
                     </div>
-
-                    <h6 class="fw-bold text-success mt-3 mb-2 small"><i class="bi bi-people-fill me-1"></i>Daftar Peserta (Guru):</h6>
-                    <div class="table-responsive mb-3">
-                      <table class="table table-bordered align-middle small">
-                        <thead class="table-success text-center">
-                          <tr>
-                            <th>No</th>
-                            <th>Nama Peserta</th>
-                            <th>Hadir</th>
-                            <th>Sakit</th>
-                            <th>Izin</th>
-                            <th>Alpa</th>
-                            <th>Keterangan</th>
-                          </tr>
-                        </thead>
-                        <tbody id="tabelPesertaPresensiBody">
-                          <tr><td colspan="7" class="text-center text-muted">Memuat daftar peserta...</td></tr>
-                        </tbody>
+                    <div class="table-responsive rounded-4 border mb-3">
+                      <table class="table table-modern align-middle small mb-0">
+                        <thead class="text-center"><tr><th>No</th><th class="text-start">Nama</th><th>H</th><th>S</th><th>I</th><th>A</th><th>Ket</th></tr></thead>
+                        <tbody id="tabelPesertaPresensiBody"><tr><td colspan="7" class="text-center text-muted py-4">Memuat...</td></tr></tbody>
                       </table>
                     </div>
-
-                    <button type="submit" id="btnSavePresensi" class="btn btn-success btn-sm fw-bold"><i class="bi bi-check-circle-fill me-1"></i>Simpan Daftar Hadir</button>
+                    <button type="submit" id="btnSavePresensi" class="btn btn-emerald px-4">Simpan Presensi</button>
                   </form>
                   <div id="alertPresensi" class="mt-3"></div>
                 </div>
-
                 <div class="tab-pane fade" id="sub-rekap-presensi">
-                  <div class="table-responsive">
-                    <table class="table table-bordered table-striped align-middle small">
-                      <thead class="table-success text-center">
-                        <tr>
-                          <th>Tanggal</th>
-                          <th>Hari</th>
-                          <th>Nama Peserta</th>
-                          <th>Kelas</th>
-                          <th>Status</th>
-                          <th>Keterangan</th>
-                        </tr>
-                      </thead>
-                      <tbody id="tabelRekapPresensiBody">
-                        <tr><td colspan="6" class="text-center text-muted">Memuat data rekap presensi...</td></tr>
-                      </tbody>
+                  <div class="table-toolbar">
+                    <div class="table-search-group">
+                      <i class="bi bi-search"></i>
+                      <input type="text" class="form-control form-control-sm rounded-pill" id="searchPresensi" placeholder="Cari nama / status..." oninput="applyTableTools('tabelRekapPresensiBody', 'searchPresensi', 'pageSizePresensi', 'pageInfoPresensi')">
+                    </div>
+                    <div class="d-flex align-items-center gap-2 small">
+                      <span class="text-muted">Tampilkan:</span>
+                      <select id="pageSizePresensi" class="form-select form-select-sm rounded-pill" style="width:auto;" onchange="applyTableTools('tabelRekapPresensiBody', 'searchPresensi', 'pageSizePresensi', 'pageInfoPresensi')">
+                        <option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option>
+                      </select>
+                      <span class="text-muted" id="pageInfoPresensi"></span>
+                    </div>
+                  </div>
+                  <div class="table-responsive rounded-4 border">
+                    <table class="table table-modern align-middle small mb-0">
+                      <thead class="text-center"><tr><th>Tanggal</th><th>Hari</th><th class="text-start">Nama</th><th>Kelas</th><th>Status</th><th>Ket</th></tr></thead>
+                      <tbody id="tabelRekapPresensiBody"><tr><td colspan="6" class="text-center text-muted py-4">Memuat...</td></tr></tbody>
                     </table>
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
 
-          <!-- TAB 7: KELOLA AKUN (ADMIN) -->
+          <!-- TAB 7: KELOLA AKUN -->
           <div class="tab-pane fade" id="pills-akun">
-            <div class="card card-custom p-3 p-md-4">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="section-header mb-0"><i class="bi bi-people-fill me-2"></i>Kelola Akun Asatiz (Admin)</h6>
-                <button class="btn btn-sm btn-success" onclick="bukaModalAkun()"><i class="bi bi-person-plus-fill me-1"></i>Tambah Akun</button>
+            <div class="workspace-panel">
+              <div class="panel-title-bar">
+                <h4 class="fw-bold mb-0">Kelola Akun Asatiz</h4>
+                <button class="btn btn-emerald btn-sm px-3" onclick="bukaModalAkun()"><i class="bi bi-person-plus-fill me-1"></i>Tambah</button>
               </div>
-
               <div id="alertKelolaAkun"></div>
-
-              <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle small">
-                  <thead class="table-success">
-                    <tr>
-                      <th>Username</th>
-                      <th>Nama Lengkap</th>
-                      <th>Role</th>
-                      <th>Kelas</th>
-                      <th>Pembina</th>
-                      <th class="text-center">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tabelAkunBody">
-                    <tr><td colspan="6" class="text-center text-muted">Memuat data akun...</td></tr>
-                  </tbody>
+              <div class="table-toolbar">
+                <div class="table-search-group">
+                  <i class="bi bi-search"></i>
+                  <input type="text" class="form-control form-control-sm rounded-pill" id="searchAkun" placeholder="Cari username / nama / role..." oninput="applyTableTools('tabelAkunBody', 'searchAkun', 'pageSizeAkun', 'pageInfoAkun')">
+                </div>
+                <div class="d-flex align-items-center gap-2 small">
+                  <span class="text-muted">Tampilkan:</span>
+                  <select id="pageSizeAkun" class="form-select form-select-sm rounded-pill" style="width:auto;" onchange="applyTableTools('tabelAkunBody', 'searchAkun', 'pageSizeAkun', 'pageInfoAkun')">
+                    <option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option>
+                  </select>
+                  <span class="text-muted" id="pageInfoAkun"></span>
+                </div>
+              </div>
+              <div class="table-responsive rounded-4 border">
+                <table class="table table-modern table-hover align-middle small mb-0">
+                  <thead><tr><th>Username</th><th>Nama</th><th>Role</th><th>Kelas</th><th>Pembina</th><th class="text-center">Aksi</th></tr></thead>
+                  <tbody id="tabelAkunBody"><tr><td colspan="6" class="text-center text-muted py-4">Memuat...</td></tr></tbody>
                 </table>
               </div>
             </div>
@@ -678,156 +926,149 @@
 
         </div>
       </div>
-
     </div>
+  </section>
 
+  <!-- MOBILE FLOATING DOCK -->
+  <div id="mobileBottomNav" class="mobile-dock d-lg-none hidden-section">
+    <button class="active" onclick="pindahTabMobile('pills-form', this)"><i class="bi bi-pencil-square"></i>Isi</button>
+    <button onclick="pindahTabMobile('pills-target', this)"><i class="bi bi-sliders"></i>Target</button>
+    <button onclick="pindahTabMobile('pills-chart', this); muatGrafikDanRiwayat();"><i class="bi bi-graph-up-arrow"></i>Grafik</button>
+    <button onclick="pindahTabMobile('pills-rekap', this); muatRekap();"><i class="bi bi-table"></i>Rekap</button>
+    <button onclick="pindahTabMobile('pills-rapor', this); muatMiniRapor();"><i class="bi bi-file-earmark-medical"></i>Rapor</button>
+    <button class="d-none" id="mbNavPresensi" onclick="pindahTabMobile('pills-presensi', this); muatPresensiPage();"><i class="bi bi-card-checklist"></i>Hadir</button>
+    <button class="d-none" id="mbNavAkun" onclick="pindahTabMobile('pills-akun', this); muatKelolaAkun();"><i class="bi bi-people-fill"></i>Akun</button>
   </div>
 
-  <!-- MENU BAR NAVIGASI BAWAH MOBILE -->
-  <div id="mobileBottomNav" class="mobile-bottom-nav d-md-none hidden-section">
-    <button class="nav-item-mobile active" id="mbNavIsi" onclick="pindahTabMobile('pills-form', this)"><i class="bi bi-pencil-square"></i>Isi</button>
-    <button class="nav-item-mobile" id="mbNavTarget" onclick="pindahTabMobile('pills-target', this)"><i class="bi bi-sliders"></i>Target</button>
-    <button class="nav-item-mobile" id="mbNavGrafik" onclick="pindahTabMobile('pills-chart', this); muatGrafikDanRiwayat();"><i class="bi bi-graph-up-arrow"></i>Grafik</button>
-    <button class="nav-item-mobile" id="mbNavRekap" onclick="pindahTabMobile('pills-rekap', this); muatRekap();"><i class="bi bi-table"></i>Rekap</button>
-    <button class="nav-item-mobile" id="mbNavRapor" onclick="pindahTabMobile('pills-rapor', this); muatMiniRapor();"><i class="bi bi-file-earmark-medical-fill"></i>Rapor</button>
-    <button class="nav-item-mobile d-none" id="mbNavPresensi" onclick="pindahTabMobile('pills-presensi', this); muatPresensiPage();"><i class="bi bi-card-checklist"></i>Hadir</button>
-    <button class="nav-item-mobile d-none" id="mbNavAkun" onclick="pindahTabMobile('pills-akun', this); muatKelolaAkun();"><i class="bi bi-people-fill"></i>Akun</button>
-  </div>
-
-  <!-- MODAL 1: AL-QUR'AN DIGITAL -->
+  <!-- MODAL: AL-QUR'AN -->
   <div class="modal fade" id="modalQuran" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content">
-        <div class="modal-header bg-success text-white py-2">
-          <h6 class="modal-title fw-bold"><i class="bi bi-journal-bookmark-fill me-2"></i>Al-Qur'an Digital Al Firdaus</h6>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body text-center py-4">
-          <p class="text-muted small mb-4">Pilih versi Mushaf Al-Qur'an Digital yang ingin dibuka:</p>
+        <div class="modal-header"><h6 class="modal-title fw-bold"><i class="bi bi-journal-bookmark-fill me-2 text-success"></i>Al-Qur'an Digital</h6><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body p-4 text-center">
           <div class="row g-3">
-            <div class="col-12 col-md-6">
-              <a href="https://quran.kemenag.go.id/" target="_blank" class="btn btn-outline-success w-100 p-3">
-                <i class="bi bi-book fs-1 d-block mb-2"></i>
-                <strong>Mushaf Standar Kemenag RI</strong>
-                <small class="d-block text-muted">Teks, terjemahan, dan tafsir resmi Kemenag</small>
-              </a>
-            </div>
-            <div class="col-12 col-md-6">
-              <a href="https://quran.com/id" target="_blank" class="btn btn-outline-success w-100 p-3">
-                <i class="bi bi-journal-text fs-1 d-block mb-2"></i>
-                <strong>Mushaf Utsmani (Quran.com)</strong>
-                <small class="d-block text-muted">Rasm Utsmani Madinah dengan Audio Reciter</small>
-              </a>
-            </div>
+            <div class="col-md-6"><a href="https://quran.kemenag.go.id/" target="_blank" class="btn btn-outline-success w-100 p-4 rounded-4"><i class="bi bi-book fs-1 d-block mb-2"></i><strong>Mushaf Kemenag RI</strong></a></div>
+            <div class="col-md-6"><a href="https://quran.com/id" target="_blank" class="btn btn-outline-success w-100 p-4 rounded-4"><i class="bi bi-journal-text fs-1 d-block mb-2"></i><strong>Mushaf Utsmani</strong></a></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: MATERI BPI AI -->
+  <!-- MODAL: MATERI BPI AI PRO -->
   <div class="modal fade" id="modalMateriAI" tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
       <div class="modal-content">
-        <div class="modal-header bg-success text-white py-2">
-          <h6 class="modal-title fw-bold"><i class="bi bi-robot me-2"></i>Generator Materi BPI Berbasis AI</h6>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
+        <div class="modal-header"><h6 class="modal-title fw-bold"><i class="bi bi-robot me-2 text-success"></i>Generator Materi BPI AI (Pro)</h6><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
         <div class="modal-body p-4">
-          <form id="formGenAI" onsubmit="generateMateriAIBPI(); return false;">
-            <div class="row g-2 mb-3">
-              <div class="col-md-5">
-                <label class="form-label small fw-bold">Topik / Tema Materi BPI</label>
-                <input type="text" id="aiTopik" class="form-control form-control-sm" placeholder="Contoh: Adab Menuntut Ilmu / Ikhlas" required>
-              </div>
-              <div class="col-md-4">
-                <label class="form-label small fw-bold">Kategori Materi</label>
-                <select id="aiKategori" class="form-select form-select-sm">
-                  <option value="Akidah & Tauhid">Akidah & Tauhid</option>
-                  <option value="Akhlak & Adab">Akhlak & Adab</option>
-                  <option value="Tazkiyatun Nafs">Tazkiyatun Nafs</option>
-                  <option value="Fiqih Ibadah">Fiqih Ibadah</option>
-                  <option value="Sirah Nabawiyah">Sirah Nabawiyah</option>
-                </select>
-              </div>
-              <div class="col-md-3 d-flex align-items-end">
-                <button type="submit" id="btnGenAI" class="btn btn-warning btn-sm text-dark fw-bold w-100"><i class="bi bi-cpu-fill me-1"></i>Buat Materi AI</button>
-              </div>
-            </div>
-          </form>
-
-          <div id="hasilMateriAI" class="hidden-section mt-4 p-3 border rounded bg-light">
-            <div class="text-center mb-3">
-              <span class="badge bg-success mb-1" id="outKategori">Kategori</span>
-              <h5 class="fw-bold text-success" id="outJudul">Judul Materi</h5>
-            </div>
-
-            <div class="text-center mb-3">
-              <img id="outGambar" src="" class="img-fluid rounded shadow-sm" style="max-height:240px; width:100%; object-fit:cover;" alt="Ilustrasi Materi BPI" onerror="handleGambarError(this)">
-            </div>
-
-            <div class="mb-3">
-              <strong class="text-success small d-block mb-1"><i class="bi bi-book-half me-1"></i>Dalil Al-Qur'an / Hadits:</strong>
-              <div class="alert alert-success small fst-italic py-2" id="outDalil"></div>
-            </div>
-
-            <div class="mb-3">
-              <strong class="text-success small d-block mb-1"><i class="bi bi-journal-text me-1"></i>Uraian & Ringkasan Materi:</strong>
-              <p class="small text-secondary" id="outUraian" style="white-space: pre-line;"></p>
-            </div>
-
-            <div class="mb-3">
-              <strong class="text-success small d-block mb-1"><i class="bi bi-check2-circle me-1"></i>Aplikasi Karakter Harian (Poin Mutaba'ah):</strong>
-              <ul class="small text-secondary" id="outAplikasi"></ul>
-            </div>
-
-            <button class="btn btn-sm btn-outline-success w-100" onclick="window.print()"><i class="bi bi-printer me-1"></i>Cetak Materi BPI</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 3: REGISTRASI MANDIRI -->
-  <div class="modal fade" id="modalRegistrasi" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header bg-success text-white py-2">
-          <h6 class="modal-title fw-bold"><i class="bi bi-person-plus-fill me-2"></i>Registrasi Akun Baru Asatiz</h6>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body p-4">
-          <form id="formRegMandiri" onsubmit="prosesRegistrasiMandiri(); return false;">
-            <div class="mb-2">
-              <label class="form-label small fw-bold">Username Login</label>
-              <input type="text" id="regUsername" class="form-control form-control-sm" placeholder="Contoh: ustadz_ahmad" required>
-            </div>
-            <div class="mb-2">
-              <label class="form-label small fw-bold">Nama Lengkap & Gelar</label>
-              <input type="text" id="regNama" class="form-control form-control-sm" placeholder="Contoh: Ahmad, S.Pd." required>
-            </div>
-            <div class="mb-2">
-              <label class="form-label small fw-bold">PIN Keamanan (4-6 Angka)</label>
-              <input type="password" id="regPin" class="form-control form-control-sm" maxlength="6" placeholder="Masukkan 4-6 angka" required>
-            </div>
-            <div class="mb-2">
-              <label class="form-label small fw-bold">Role Hak Akses</label>
-              <select id="regRole" class="form-select form-select-sm" required>
-                <option value="Guru Ikhwan">Guru Ikhwan</option>
-                <option value="Guru Akhwat">Guru Akhwat</option>
+          <form onsubmit="generateMateriAIBPI(); return false;" class="row g-2 mb-3">
+            <div class="col-md-4"><input type="text" id="aiTopik" class="form-control rounded-3" placeholder="Topik (mis: Ikhlas)" required></div>
+            <div class="col-md-3">
+              <select id="aiKategori" class="form-select rounded-3">
+                <option>Akidah & Tauhid</option><option>Akhlak & Adab</option><option>Tazkiyatun Nafs</option><option>Fiqih Ibadah</option><option>Sirah Nabawiyah</option>
               </select>
             </div>
-            <div class="mb-2">
-              <label class="form-label small fw-bold">Kelas / Halqah</label>
-              <input type="text" id="regKelas" class="form-control form-control-sm" placeholder="Contoh: Kelas 7A / Halqah Utsman">
+            <div class="col-md-3">
+              <select id="aiAudiens" class="form-select rounded-3">
+                <option value="Asatiz & Guru">Asatiz & Guru</option>
+                <option value="Santri SMP/SMA">Santri SMP/SMA</option>
+                <option value="Siswa SD">Siswa SD</option>
+                <option value="Orang Tua / Wali">Orang Tua / Wali</option>
+              </select>
             </div>
-            <div class="mb-2">
-              <label class="form-label small fw-bold">Nama Pembina / Wali Kelas</label>
-              <input type="text" id="regPembina" class="form-control form-control-sm" placeholder="Contoh: Ustaz Dahrizal">
+            <div class="col-md-2 d-grid"><button type="submit" id="btnGenAI" class="btn btn-emerald py-2">Buat AI</button></div>
+          </form>
+          <div id="hasilMateriAI" class="hidden-section mt-3 p-4 rounded-4 bg-light border">
+            <div class="text-center mb-3">
+              <span class="badge bg-dark rounded-pill mb-2 me-1" id="outKategori"></span>
+              <span class="badge bg-success rounded-pill mb-2" id="outAudiens"></span>
+              <h5 class="fw-bold" id="outJudul"></h5>
             </div>
-            <div class="d-grid mt-3">
-              <button type="submit" id="btnSubmitReg" class="btn btn-success btn-sm fw-bold">Daftar Sekarang</button>
+            <img id="outGambar" class="img-fluid rounded-4 mb-3 w-100" style="max-height:240px;object-fit:cover;" alt="Ilustrasi">
+            <div class="p-3 bg-white rounded-3 border mb-3">
+              <div class="small fw-bold text-success mb-1"><i class="bi bi-bullseye me-1"></i>Tujuan Pembelajaran:</div>
+              <div class="small text-secondary" id="outTujuan"></div>
             </div>
+            <div class="alert alert-success small" id="outDalil"></div>
+            <div class="p-3 bg-white rounded-3 border mb-3">
+              <div class="small fw-bold text-dark mb-1"><i class="bi bi-list-check me-1"></i>Uraian Materi Lengkap:</div>
+              <p class="small text-secondary mb-0" id="outUraian" style="white-space:pre-line;"></p>
+            </div>
+            <div class="p-3 bg-white rounded-3 border mb-3">
+              <div class="small fw-bold text-warning-emphasis mb-1"><i class="bi bi-lightbulb-fill me-1"></i>Kisah & Teladan:</div>
+              <p class="small text-secondary mb-0" id="outKisah"></p>
+            </div>
+            <div class="p-3 bg-white rounded-3 border mb-3">
+              <div class="small fw-bold text-success mb-1"><i class="bi bi-check2-circle me-1"></i>Aplikasi Karakter Harian:</div>
+              <ul class="small text-secondary mb-0" id="outAplikasi"></ul>
+            </div>
+            <button class="btn btn-dark-pill btn-sm w-100 py-2" onclick="window.print()"><i class="bi bi-printer me-1"></i>Cetak Materi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TASBIH DIGITAL -->
+  <div class="modal fade" id="modalTasbih" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title fw-bold"><i class="bi bi-hand-index-thumb-fill me-2 text-success"></i>Tasbih Digital</h6><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body p-4 text-center">
+          <select id="tasbihDzikir" class="form-select rounded-pill text-center fw-semibold mb-3" onchange="resetTasbih()">
+            <option value="Subhanallah">Subhanallah</option>
+            <option value="Alhamdulillah">Alhamdulillah</option>
+            <option value="Allahu Akbar">Allahu Akbar</option>
+            <option value="Astaghfirullahal'azhim">Astaghfirullahal'azhim</option>
+          </select>
+          <div class="fw-bold mb-3" id="tasbihCount" style="font-size:4rem;color:#0f172a;">0</div>
+          <div class="d-flex justify-content-center gap-2">
+            <button class="btn btn-emerald btn-lg px-5 rounded-pill" onclick="tambahTasbih()">+ Hitung</button>
+            <button class="btn btn-outline-secondary rounded-pill px-4" onclick="resetTasbih()">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: JADWAL SALAT -->
+  <div class="modal fade" id="modalJadwalSalat" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title fw-bold"><i class="bi bi-clock-history me-2 text-warning"></i>Jadwal Salat — Bandar Lampung</h6><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body p-4"><div id="listJadwalSalatModal" class="d-flex flex-column gap-2"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INFO PUASA SUNNAH -->
+  <div class="modal fade" id="modalPuasaSunnah" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title fw-bold"><i class="bi bi-moon-stars-fill me-2 text-info"></i>Kalender Puasa Sunnah</h6><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body p-4 small">
+          <div class="p-3 rounded-3 bg-light border mb-2"><strong>Senin & Kamis:</strong> Puasa sunnah pekanan yang dianjurkan Rasulullah SAW.</div>
+          <div class="p-3 rounded-3 bg-light border mb-2"><strong>Ayyamul Bidh:</strong> Setiap tanggal 13, 14, dan 15 bulan Hijriyah.</div>
+          <div class="p-3 rounded-3 bg-light border"><strong>Puasa Daud:</strong> Sehari berpuasa, sehari berbuka (sebaik-baik puasa sunnah).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTRASI -->
+  <div class="modal fade" id="modalRegistrasi" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h6 class="modal-title fw-bold">Registrasi Akun Baru</h6><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body p-4">
+          <form id="formRegMandiri" onsubmit="prosesRegistrasiMandiri(); return false;">
+            <input type="text" id="regUsername" class="form-control mb-2 rounded-3" placeholder="Username" required>
+            <input type="text" id="regNama" class="form-control mb-2 rounded-3" placeholder="Nama Lengkap" required>
+            <input type="password" id="regPin" class="form-control mb-2 rounded-3" maxlength="6" placeholder="PIN (4-6 angka)" required>
+            <select id="regRole" class="form-select mb-2 rounded-3"><option value="Guru Ikhwan">Guru Ikhwan</option><option value="Guru Akhwat">Guru Akhwat</option></select>
+            <input type="text" id="regKelas" class="form-control mb-2 rounded-3" placeholder="Kelas / Halqah">
+            <input type="text" id="regPembina" class="form-control mb-3 rounded-3" placeholder="Nama Pembina">
+            <button type="submit" id="btnSubmitReg" class="btn btn-emerald w-100 py-2">Daftar Sekarang</button>
           </form>
           <div id="alertRegMandiri" class="mt-3"></div>
         </div>
@@ -835,48 +1076,20 @@
     </div>
   </div>
 
-  <!-- MODAL 4: KELOLA AKUN (ADMIN) -->
+  <!-- MODAL: AKUN ADMIN -->
   <div class="modal fade" id="modalAkun" tabindex="-1">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
-        <div class="modal-header bg-success text-white py-2">
-          <h6 class="modal-title fw-bold" id="titleModalAkun">Form Akun Asatiz</h6>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-        </div>
+        <div class="modal-header"><h6 class="modal-title fw-bold" id="titleModalAkun">Form Akun Asatiz</h6><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
         <div class="modal-body p-4">
           <form id="formAkunAdmin" onsubmit="simpanDataAkunForm(); return false;">
-            <div class="mb-2">
-              <label class="form-label small fw-bold">Username</label>
-              <input type="text" id="accUsername" class="form-control form-control-sm" required>
-            </div>
-            <div class="mb-2">
-              <label class="form-label small fw-bold">Nama Lengkap</label>
-              <input type="text" id="accNama" class="form-control form-control-sm" required>
-            </div>
-            <div class="mb-2">
-              <label class="form-label small fw-bold">PIN (Default: 1234)</label>
-              <input type="password" id="accPin" class="form-control form-control-sm" maxlength="6" placeholder="Biarkan kosong jika tidak diubah">
-            </div>
-            <div class="mb-2">
-              <label class="form-label small fw-bold">Role Hak Akses</label>
-              <select id="accRole" class="form-select form-select-sm" required>
-                <option value="Guru Ikhwan">Guru Ikhwan</option>
-                <option value="Guru Akhwat">Guru Akhwat</option>
-                <option value="Pembina">Pembina (Wali Kelas)</option>
-                <option value="Admin">Admin</option>
-              </select>
-            </div>
-            <div class="mb-2">
-              <label class="form-label small fw-bold">Kelas / Binaan</label>
-              <input type="text" id="accKelas" class="form-control form-control-sm" placeholder="Contoh: Kelas 7A">
-            </div>
-            <div class="mb-2">
-              <label class="form-label small fw-bold">Pembina / Wali Kelas</label>
-              <input type="text" id="accPembina" class="form-control form-control-sm" placeholder="Nama Pembina">
-            </div>
-            <div class="d-grid mt-3">
-              <button type="submit" class="btn btn-success btn-sm fw-bold">Simpan Akun</button>
-            </div>
+            <input type="text" id="accUsername" class="form-control mb-2 rounded-3" placeholder="Username" required>
+            <input type="text" id="accNama" class="form-control mb-2 rounded-3" placeholder="Nama Lengkap" required>
+            <input type="password" id="accPin" class="form-control mb-2 rounded-3" maxlength="6" placeholder="PIN (kosongkan jika tidak diubah)">
+            <select id="accRole" class="form-select mb-2 rounded-3"><option>Guru Ikhwan</option><option>Guru Akhwat</option><option>Pembina</option><option>Admin</option></select>
+            <input type="text" id="accKelas" class="form-control mb-2 rounded-3" placeholder="Kelas">
+            <input type="text" id="accPembina" class="form-control mb-3 rounded-3" placeholder="Pembina">
+            <button type="submit" class="btn btn-emerald w-100 py-2">Simpan Akun</button>
           </form>
         </div>
       </div>
@@ -885,20 +1098,12 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // -------------------------------------------------------------
-    // PASTE KAN URL WEB APP HASIL DEPLOY GOOGLE APPS SCRIPT DI SINI
-    // Contoh: "https://script.google.com/macros/s/AKfycbx.../exec"
-    // -------------------------------------------------------------
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwaf7PcvfTtWM0Ief9ONiFKgEGOn1zMGgoPQ5w-DbB2rcvNxWiK7SVmB7XnGnw-9Iv1Tw/exec";
 
     async function callGAS(action, data = {}) {
       try {
-        const response = await fetch(GAS_WEB_APP_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: action, data: data }),
-          redirect: 'follow'
-        });
-        return await response.json();
+        const res = await fetch(GAS_WEB_APP_URL, { method: 'POST', body: JSON.stringify({ action, data }), redirect: 'follow' });
+        return await res.json();
       } catch (err) {
         return { success: false, message: "Gagal terhubung ke server: " + err.toString() };
       }
@@ -929,12 +1134,9 @@
 
     const kumpulanQuotes = [
       { teks: "Amalan yang paling dicintai oleh Allah adalah amalan yang kontinu (rutin) walaupun sedikit.", sumber: "— HR. Muslim" },
-      { teks: "Jadikanlah sabar dan salat sebagai penolongmu. Sesungguhnya yang demikian itu sungguh berat kecuali bagi orang yang khusyuk.", sumber: "— QS. Al-Baqarah: 45" },
-      { teks: "Barangsiapa menempuh jalan untuk menuntut ilmu, Allah mudahkan baginya jalan menuju surga.", sumber: "— HR. Muslim" },
-      { teks: "Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya.", sumber: "— HR. Bukhari" },
-      { teks: "Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi kepada hati dan amal kalian.", sumber: "— HR. Muslim" },
-      { teks: "Tahajud adalah kebiasaan orang-orang saleh sebelum kamu, pendorong mendekatkan diri kepada Allah, dan penghapus dosa.", sumber: "— HR. Tirmidzi" },
-      { teks: "Barangsiapa yang membiasakan istigfar, Allah akan memberi jalan keluar dari setiap kesempitannya.", sumber: "— HR. Abu Dawud" }
+      { teks: "Jadikanlah sabar dan salat sebagai penolongmu.", sumber: "— QS. Al-Baqarah: 45" },
+      { teks: "Sebaik-baik kalian adalah yang mempelajari Al-Qur'an dan mengajarkannya.", sumber: "— HR. Bukhari" },
+      { teks: "Barangsiapa membiasakan istigfar, Allah beri jalan keluar dari setiap kesempitannya.", sumber: "— HR. Abu Dawud" }
     ];
 
     const gambarKategori = {
@@ -947,696 +1149,337 @@
 
     let userAktif = null;
     let chartInstance = null;
-
-    let txtMasehi = "", txtHijri = "";
-    let isHijriActive = false;
+    let quoteIdx = 0;
+    let tasbihNilai = 0;
     let daftarJadwalSalat = [
-      { nama: "Subuh", waktu: "04:36" },
-      { nama: "Dzuhur", waktu: "11:56" },
-      { nama: "Ashar", waktu: "15:10" },
-      { nama: "Maghrib", waktu: "17:58" },
-      { nama: "Isya", waktu: "19:07" }
+      { nama: "Subuh", waktu: "04:36" }, { nama: "Dzuhur", waktu: "11:56" },
+      { nama: "Ashar", waktu: "15:10" }, { nama: "Maghrib", waktu: "17:58" }, { nama: "Isya", waktu: "19:07" }
     ];
     let salatIdx = 0;
+
+    window.handleGambarError = function(img) {
+      img.onerror = null;
+      img.src = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='260'%3E%3Crect width='100%25' height='100%25' fill='%23064e3b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='24' fill='%23fff'%3EBPI AL FIRDAUS%3C/text%3E%3C/svg%3E";
+    };
 
     window.onload = function() {
       inialisasiRotasiWaktuDanSalat();
       tampilkanQuoteHarian();
+      initPeriodeDropdowns();
+      setInterval(tampilkanQuoteHarian, 12000);
+      const outGambar = document.getElementById('outGambar');
+      if (outGambar) outGambar.onerror = function() { window.handleGambarError(this); };
     };
 
     function tampilkanQuoteHarian() {
-      let now = new Date();
-      let start = new Date(now.getFullYear(), 0, 0);
-      let diff = now - start;
-      let oneDay = 1000 * 60 * 60 * 24;
-      let dayOfYear = Math.floor(diff / oneDay);
-      
-      let q = kumpulanQuotes[dayOfYear % kumpulanQuotes.length];
+      const q = kumpulanQuotes[quoteIdx % kumpulanQuotes.length];
+      quoteIdx++;
       document.querySelectorAll('.quoteTeks').forEach(el => el.textContent = `"${q.teks}"`);
       document.querySelectorAll('.quoteSumber').forEach(el => el.textContent = q.sumber);
     }
 
-    function handleGambarError(imgElement) {
-      imgElement.onerror = null;
-      imgElement.src = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='300' viewBox='0 0 800 300'%3E%3Crect width='100%25' height='100%25' fill='%230b4f32'/%3E%3Ctext x='50%25' y='45%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='26px' fill='%23c8963e' font-weight='bold'%3EBINA PRIBADI ISLAMI (BPI)%3C/text%3E%3Ctext x='50%25' y='65%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='18px' fill='%23ffffff'%3EIlustrasi Materi AI Al Firdaus%3C/text%3E%3C/svg%3E";
+    function initPeriodeDropdowns() {
+      const selTahun = document.getElementById('selTahun');
+      const selBulan = document.getElementById('selBulan');
+      if (!selTahun || !selBulan) return;
+      const now = new Date();
+      const y = now.getFullYear();
+      selTahun.innerHTML = [y - 1, y, y + 1, y + 2].map(yr => `<option value="${yr}" ${yr === y ? 'selected' : ''}>${yr}</option>`).join('');
+      selBulan.selectedIndex = now.getMonth();
+      updatePekanValue();
     }
 
-    function bukaModalQuran() {
-      let el = document.getElementById('modalQuran');
-      if (el) {
-        let m = bootstrap.Modal.getInstance(el) || new bootstrap.Modal(el);
-        m.show();
-      }
+    function updatePekanValue() {
+      const t = document.getElementById('selTahun')?.value || '';
+      const b = document.getElementById('selBulan')?.value || '';
+      const p = document.getElementById('selPekan')?.value || '';
+      const hidden = document.getElementById('hiddenPekanValue');
+      if (hidden) hidden.value = `${p} (${b} ${t})`;
     }
 
-    function bukaModalMateriAI() {
-      let el = document.getElementById('modalMateriAI');
-      if (el) {
-        let m = bootstrap.Modal.getInstance(el) || new bootstrap.Modal(el);
-        m.show();
-      }
+    function toggleSidebarCollapse() {
+      const sCol = document.getElementById('sidebarCol');
+      const cCol = document.getElementById('contentCol');
+      const icon = document.getElementById('sidebarToggleIcon');
+      const collapsed = sCol.classList.toggle('sidebar-collapsed');
+      cCol.classList.toggle('content-expanded', collapsed);
+      icon.classList.toggle('bi-chevron-left', !collapsed);
+      icon.classList.toggle('bi-chevron-right', collapsed);
     }
 
-    function bukaModalRegistrasi() {
-      let el = document.getElementById('modalRegistrasi');
-      if (el) {
-        let m = bootstrap.Modal.getInstance(el) || new bootstrap.Modal(el);
-        m.show();
-      }
+    function applyTableTools(tbodyId, searchId, pageSizeId, infoId) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      const q = (document.getElementById(searchId)?.value || '').toLowerCase().trim();
+      const limit = Number(document.getElementById(pageSizeId)?.value || 10);
+      const rows = [...tbody.querySelectorAll('tr')];
+      let matched = 0, shown = 0;
+      rows.forEach(tr => {
+        if (tr.querySelector('td[colspan]')) return;
+        const hit = !q || tr.innerText.toLowerCase().includes(q);
+        if (hit) {
+          matched++;
+          const visible = matched <= limit;
+          tr.style.display = visible ? '' : 'none';
+          if (visible) shown++;
+        } else {
+          tr.style.display = 'none';
+        }
+      });
+      const infoEl = document.getElementById(infoId);
+      if (infoEl) infoEl.textContent = `${shown} / ${matched}`;
     }
 
-    function bukaModalAkun() {
-      let el = document.getElementById('modalAkun');
-      if (el) {
-        document.getElementById('formAkunAdmin').reset();
-        document.getElementById('accUsername').readOnly = false;
-        document.getElementById('titleModalAkun').textContent = "Tambah Akun Baru";
-        let m = bootstrap.Modal.getInstance(el) || new bootstrap.Modal(el);
-        m.show();
-      }
+    function showModal(id) {
+      const el = document.getElementById(id);
+      if (el) (bootstrap.Modal.getInstance(el) || new bootstrap.Modal(el)).show();
     }
+    const bukaModalQuran = () => showModal('modalQuran');
+    const bukaModalMateriAI = () => showModal('modalMateriAI');
+    const bukaModalRegistrasi = () => showModal('modalRegistrasi');
+    const bukaModalTasbih = () => showModal('modalTasbih');
+    const bukaModalPuasaSunnah = () => showModal('modalPuasaSunnah');
+    const bukaModalJadwalSalat = () => {
+      document.getElementById('listJadwalSalatModal').innerHTML = daftarJadwalSalat.map(s => `<div class="d-flex justify-content-between p-3 rounded-3 bg-light border"><strong>${s.nama}</strong><span class="badge bg-success rounded-pill">${s.waktu} WIB</span></div>`).join('');
+      showModal('modalJadwalSalat');
+    };
+    const bukaModalAkun = () => { document.getElementById('formAkunAdmin').reset(); document.getElementById('accUsername').readOnly = false; showModal('modalAkun'); };
+
+    function tambahTasbih() { tasbihNilai++; document.getElementById('tasbihCount').textContent = tasbihNilai; }
+    function resetTasbih() { tasbihNilai = 0; document.getElementById('tasbihCount').textContent = '0'; }
 
     function bukaHalamanPortal() {
-      document.getElementById('portalPage').classList.remove('hidden-section');
-      document.getElementById('loginCard').classList.add('hidden-section');
-      document.getElementById('mainContent').classList.add('hidden-section');
-      document.getElementById('mobileBottomNav').classList.add('hidden-section');
-      let btnMobile = document.getElementById('btnHamburgerMobile');
-      if (btnMobile) btnMobile.classList.add('d-none');
+      portalPage.classList.remove('hidden-section');
+      loginCard.classList.add('hidden-section');
+      mainContent.classList.add('hidden-section');
+      mobileBottomNav.classList.add('hidden-section');
     }
 
     function bukaHalamanLoginMutabaah() {
-      document.getElementById('portalPage').classList.add('hidden-section');
+      portalPage.classList.add('hidden-section');
       if (userAktif) {
-        document.getElementById('loginCard').classList.add('hidden-section');
-        document.getElementById('mainContent').classList.remove('hidden-section');
-        document.getElementById('mobileBottomNav').classList.remove('hidden-section');
-        let btnMobile = document.getElementById('btnHamburgerMobile');
-        if (btnMobile) btnMobile.classList.remove('d-none');
+        loginCard.classList.add('hidden-section');
+        mainContent.classList.remove('hidden-section');
+        mobileBottomNav.classList.remove('hidden-section');
       } else {
-        document.getElementById('loginCard').classList.remove('hidden-section');
-        document.getElementById('mainContent').classList.add('hidden-section');
-        document.getElementById('mobileBottomNav').classList.add('hidden-section');
-        let btnMobile = document.getElementById('btnHamburgerMobile');
-        if (btnMobile) btnMobile.classList.add('d-none');
+        loginCard.classList.remove('hidden-section');
+        mainContent.classList.add('hidden-section');
+        mobileBottomNav.classList.add('hidden-section');
       }
     }
 
     function pindahTabMobile(targetId, btnEl) {
-      document.querySelectorAll('.mobile-bottom-nav .nav-item-mobile').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#mobileBottomNav button').forEach(b => b.classList.remove('active'));
       btnEl.classList.add('active');
-
-      let targetBtn = document.querySelector(`[data-bs-target="#${targetId}"]`);
-      if (targetBtn) {
-        let tab = bootstrap.Tab.getOrCreateInstance(targetBtn);
-        tab.show();
-      }
+      const targetBtn = document.querySelector(`[data-bs-target="#${targetId}"]`);
+      if (targetBtn) bootstrap.Tab.getOrCreateInstance(targetBtn).show();
     }
 
     function inialisasiRotasiWaktuDanSalat() {
-      setInterval(function() {
-        let now = new Date();
-        let jamEl = document.getElementById('txtJamDigital');
-        if (jamEl) jamEl.textContent = now.toLocaleTimeString('id-ID') + ' WIB';
+      setInterval(() => {
+        const jam = document.getElementById('txtJamDigital');
+        if (jam) jam.textContent = new Date().toLocaleTimeString('id-ID') + ' WIB';
       }, 1000);
-
-      let now = new Date();
-      let optMasehi = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' };
-      txtMasehi = now.toLocaleDateString('id-ID', optMasehi);
-
-      try {
-        let optHijri = { day: 'numeric', month: 'long', year: 'numeric' };
-        txtHijri = new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', optHijri).format(now) + ' H';
-      } catch(e) {
-        try {
-          let optHijri2 = { day: 'numeric', month: 'long', year: 'numeric' };
-          txtHijri = new Intl.DateTimeFormat('id-ID-u-ca-islamic', optHijri2).format(now) + ' H';
-        } catch(err) {
-          txtHijri = "1448 H";
-        }
-      }
-
-      let tglEl = document.getElementById('txtTanggalDisplay');
-      if (tglEl) tglEl.innerHTML = '<i class="bi bi-calendar3 me-1"></i> ' + txtMasehi;
-
-      setInterval(function() {
-        let box = document.getElementById('boxTanggalRotasi');
-        let display = document.getElementById('txtTanggalDisplay');
-        if (!box || !display) return;
-        
-        box.style.opacity = '0';
-        setTimeout(function() {
-          if (isHijriActive) {
-            display.innerHTML = '<i class="bi bi-calendar3 me-1"></i> ' + txtMasehi;
-          } else {
-            display.innerHTML = '<i class="bi bi-moon-stars me-1 text-warning"></i> ' + txtHijri;
-          }
-          isHijriActive = !isHijriActive;
-          box.style.opacity = '1';
-        }, 300);
-      }, 3500);
-
-      tampilkanSalatRotasi();
-
-      setInterval(function() {
-        if (daftarJadwalSalat.length > 0) {
-          salatIdx = (salatIdx + 1) % daftarJadwalSalat.length;
-          tampilkanSalatRotasi();
-        }
-      }, 3000);
-
-      fetch('https://api.aladhan.com/v1/timingsByCity?city=Bandar%20Lampung&country=Indonesia&method=2')
-        .then(function(res) { return res.json(); })
-        .then(function(data) {
-          if (data && data.data && data.data.timings) {
-            let t = data.data.timings;
-            daftarJadwalSalat = [
-              { nama: "Subuh", waktu: t.Fajr },
-              { nama: "Dzuhur", waktu: t.Dhuhr },
-              { nama: "Ashar", waktu: t.Asr },
-              { nama: "Maghrib", waktu: t.Maghrib },
-              { nama: "Isya", waktu: t.Isha }
-            ];
-            tampilkanSalatRotasi();
-          }
-        })
-        .catch(function(err) {});
-    }
-
-    function tampilkanSalatRotasi() {
-      let box = document.getElementById('boxSalatRotasi');
-      let display = document.getElementById('txtSalatDisplay');
-      if (!box || !display || daftarJadwalSalat.length === 0) return;
-
-      box.style.opacity = '0';
-      setTimeout(function() {
-        let s = daftarJadwalSalat[salatIdx];
-        display.innerHTML = '<i class="bi bi-clock-fill me-1"></i> ' + s.nama + ': <b>' + s.waktu + ' WIB</b>';
-        box.style.opacity = '1';
-      }, 300);
-    }
-
-    async function prosesRegistrasiMandiri() {
-      let btn = document.getElementById('btnSubmitReg');
-      let alertDiv = document.getElementById('alertRegMandiri');
-
-      let userObj = {
-        username: document.getElementById('regUsername').value,
-        nama: document.getElementById('regNama').value,
-        pin: document.getElementById('regPin').value,
-        role: document.getElementById('regRole').value,
-        kelas: document.getElementById('regKelas').value,
-        pembina: document.getElementById('regPembina').value
+      const tgl = document.getElementById('txtTanggalDisplay');
+      if (tgl) tgl.textContent = new Date().toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      const tampil = () => {
+        const el = document.getElementById('txtSalatDisplay');
+        if (!el) return;
+        const s = daftarJadwalSalat[salatIdx];
+        el.innerHTML = `<i class="bi bi-clock-fill me-1"></i>${s.nama}: <b>${s.waktu}</b>`;
       };
-
-      btn.disabled = true; btn.textContent = "Mendaftarkan...";
-      let res = await callGAS('registrasiAkunMandiri', userObj);
-      btn.disabled = false; btn.textContent = "Daftar Sekarang";
-
-      if (res.success) {
-        alertDiv.innerHTML = `<div class="alert alert-success py-2 small">${res.message}</div>`;
-        document.getElementById('formRegMandiri').reset();
-        setTimeout(() => {
-          let el = document.getElementById('modalRegistrasi');
-          let m = bootstrap.Modal.getInstance(el);
-          if (m) m.hide();
-        }, 1800);
-      } else {
-        alertDiv.innerHTML = `<div class="alert alert-danger py-2 small">${res.message}</div>`;
-      }
+      tampil();
+      setInterval(() => { salatIdx = (salatIdx + 1) % daftarJadwalSalat.length; tampil(); }, 3500);
+      fetch('https://api.aladhan.com/v1/timingsByCity?city=Bandar%20Lampung&country=Indonesia&method=2')
+        .then(r => r.json()).then(d => {
+          if (d?.data?.timings) {
+            const t = d.data.timings;
+            daftarJadwalSalat = [
+              { nama: "Subuh", waktu: t.Fajr }, { nama: "Dzuhur", waktu: t.Dhuhr },
+              { nama: "Ashar", waktu: t.Asr }, { nama: "Maghrib", waktu: t.Maghrib }, { nama: "Isya", waktu: t.Isha }
+            ];
+            tampil();
+          }
+        }).catch(() => {});
     }
 
     async function prosesLogin() {
-      let username = document.getElementById('loginUsername').value;
-      let pin = document.getElementById('loginPin').value;
-      let btn = document.getElementById('btnLogin');
-      let alertDiv = document.getElementById('loginAlert');
-
-      btn.disabled = true; btn.textContent = "Verifikasi...";
-      let res = await callGAS('verifikasiLogin', { username: username, pin: pin });
-      btn.disabled = false; btn.textContent = "Masuk Mutaba'ah";
-
+      btnLogin.disabled = true; btnLogin.textContent = "Verifikasi...";
+      const res = await callGAS('verifikasiLogin', { username: loginUsername.value, pin: loginPin.value });
+      btnLogin.disabled = false; btnLogin.textContent = "Masuk Mutaba'ah";
       if (res.success) {
-        userAktif = res.user;
-        userAktif.pin = pin;
-
-        document.getElementById('lblNamaDesktop').textContent = userAktif.nama;
-        document.getElementById('lblRoleDesktop').textContent = userAktif.role;
-        document.getElementById('lblNamaMobile').textContent = userAktif.nama;
-        document.getElementById('lblRoleMobile').textContent = userAktif.role;
-
-        document.getElementById('hiddenUsername').value = userAktif.username;
-        document.getElementById('hiddenPin').value = pin;
-
-        if (userAktif.role === 'Admin' || userAktif.role === 'Pembina') {
-          document.getElementById('btnPresensiDesktop').classList.remove('d-none');
-          document.getElementById('btnPresensiMobile').classList.remove('d-none');
-          document.getElementById('mbNavPresensi').classList.remove('d-none');
-        } else {
-          document.getElementById('btnPresensiDesktop').classList.add('d-none');
-          document.getElementById('btnPresensiMobile').classList.add('d-none');
-          document.getElementById('mbNavPresensi').classList.add('d-none');
-        }
-
-        if (userAktif.role === 'Admin') {
-          document.getElementById('btnKelolaAkunDesktop').classList.remove('d-none');
-          document.getElementById('btnKelolaAkunMobile').classList.remove('d-none');
-          document.getElementById('mbNavAkun').classList.remove('d-none');
-        } else {
-          document.getElementById('btnKelolaAkunDesktop').classList.add('d-none');
-          document.getElementById('btnKelolaAkunMobile').classList.add('d-none');
-          document.getElementById('mbNavAkun').classList.add('d-none');
-        }
-
-        renderFormInput();
-        renderTargetEditor();
-
-        document.getElementById('loginCard').classList.add('hidden-section');
-        document.getElementById('mainContent').classList.remove('hidden-section');
-        document.getElementById('mobileBottomNav').classList.remove('hidden-section');
-        document.getElementById('btnHamburgerMobile').classList.remove('d-none');
+        userAktif = res.user; userAktif.pin = loginPin.value;
+        lblNamaDesktop.textContent = userAktif.nama; lblRoleDesktop.textContent = userAktif.role;
+        kpiRole.textContent = userAktif.role; kpiKelas.textContent = userAktif.kelas || '-';
+        hiddenUsername.value = userAktif.username; hiddenPin.value = userAktif.pin;
+        const isPembina = userAktif.role === 'Admin' || userAktif.role === 'Pembina';
+        btnPresensiDesktop.classList.toggle('d-none', !isPembina);
+        mbNavPresensi.classList.toggle('d-none', !isPembina);
+        const isAdmin = userAktif.role === 'Admin';
+        btnKelolaAkunDesktop.classList.toggle('d-none', !isAdmin);
+        mbNavAkun.classList.toggle('d-none', !isAdmin);
+        renderFormInput(); renderTargetEditor();
+        loginCard.classList.add('hidden-section');
+        mainContent.classList.remove('hidden-section');
+        mobileBottomNav.classList.remove('hidden-section');
       } else {
-        alertDiv.innerHTML = `<div class="alert alert-danger py-2">${res.message}</div>`;
+        loginAlert.innerHTML = `<div class="alert alert-danger py-2">${res.message}</div>`;
       }
     }
 
-    function logout() {
-      userAktif = null;
-      document.getElementById('loginForm').reset();
-      bukaHalamanPortal();
-    }
+    function logout() { userAktif = null; loginForm.reset(); bukaHalamanPortal(); }
 
     function renderFormInput() {
-      let cIbadah = document.getElementById('containerIbadah');
-      let cAkhlak = document.getElementById('containerAkhlak');
-      cIbadah.innerHTML = ""; cAkhlak.innerHTML = "";
-
-      let customTargetMap = userAktif.targets || {};
-      let totalTargetIdeal = 0;
-
+      containerIbadah.innerHTML = ""; containerAkhlak.innerHTML = "";
+      const map = userAktif.targets || {}; let total = 0;
       itemMaster.forEach(item => {
-        let tVal = customTargetMap[item.id] !== undefined ? customTargetMap[item.id] : item.targetDef;
-        totalTargetIdeal += Number(tVal);
-
-        let col = document.createElement('div');
-        col.className = 'col-12 col-md-6';
-        col.innerHTML = `
-          <div class="item-card">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <span class="fw-bold small"><i class="bi ${item.icon} text-success me-1"></i>${item.label}</span>
-              <span class="badge badge-target">Target: ${tVal} ${item.unit}</span>
-            </div>
-            <input type="number" name="item_${item.id}" class="form-control form-control-sm" min="0" placeholder="0" required>
-          </div>
-        `;
-
-        if (item.cat === "Ibadah") cIbadah.appendChild(col);
-        else cAkhlak.appendChild(col);
+        const t = map[item.id] !== undefined ? map[item.id] : item.targetDef;
+        total += Number(t);
+        const html = `<div class="col-12 col-md-6"><div class="item-card"><div class="d-flex justify-content-between align-items-center mb-1"><span class="fw-semibold small"><i class="bi ${item.icon} text-success me-1"></i>${item.label}</span><span class="badge-target">${t} ${item.unit}</span></div><input type="number" name="item_${item.id}" class="form-control form-control-sm rounded-3 bg-white" min="0" placeholder="0" required></div></div>`;
+        if (item.cat === "Ibadah") containerIbadah.innerHTML += html; else containerAkhlak.innerHTML += html;
       });
-
-      document.getElementById('hiddenTargetTotal').value = totalTargetIdeal;
+      hiddenTargetTotal.value = total; kpiTarget.textContent = total;
     }
 
     function renderTargetEditor() {
-      let cTarget = document.getElementById('containerTargetInputs');
-      cTarget.innerHTML = "";
-      let customTargetMap = userAktif.targets || {};
-
-      itemMaster.forEach(item => {
-        let tVal = customTargetMap[item.id] !== undefined ? customTargetMap[item.id] : item.targetDef;
-        let col = document.createElement('div');
-        col.className = 'col-12 col-md-6 mb-2';
-        col.innerHTML = `
-          <label class="form-label small fw-bold">${item.label} (${item.unit})</label>
-          <input type="number" id="target_input_${item.id}" class="form-control form-control-sm" value="${tVal}" required>
-        `;
-        cTarget.appendChild(col);
-      });
+      const map = userAktif.targets || {};
+      containerTargetInputs.innerHTML = itemMaster.map(i => `<div class="col-12 col-md-6 mb-2"><label class="form-label small fw-bold">${i.label} (${i.unit})</label><input type="number" id="target_input_${i.id}" class="form-control rounded-3 bg-light" value="${map[i.id] !== undefined ? map[i.id] : i.targetDef}" required></div>`).join('');
     }
 
     async function prosesSimpanTarget() {
-      let targetsJson = {};
-      itemMaster.forEach(item => {
-        targetsJson[item.id] = Number(document.getElementById(`target_input_${item.id}`).value) || item.targetDef;
-      });
-
-      let res = await callGAS('simpanTargetKustom', { username: userAktif.username, targetsJson: targetsJson });
-      document.getElementById('targetAlert').innerHTML = `<div class="alert alert-success">${res.message}</div>`;
-      userAktif.targets = targetsJson;
-      renderFormInput();
+      const targetsJson = {};
+      itemMaster.forEach(i => targetsJson[i.id] = Number(document.getElementById(`target_input_${i.id}`).value) || i.targetDef);
+      const res = await callGAS('simpanTargetKustom', { username: userAktif.username, targetsJson });
+      targetAlert.innerHTML = `<div class="alert alert-success py-2">${res.message}</div>`;
+      userAktif.targets = targetsJson; renderFormInput();
     }
 
     async function prosesKirimMutabaah(form) {
-      let btn = document.getElementById('btnSubmit');
-      btn.disabled = true; btn.textContent = "Mengirim...";
-
-      let formData = new FormData(form);
-      let formObject = {};
-      formData.forEach((value, key) => { formObject[key] = value; });
-
-      let res = await callGAS('submitMutabaah', formObject);
-      btn.disabled = false; btn.textContent = "Kirim Data Mutaba'ah";
-
-      if (res.success) {
-        document.getElementById('submitAlert').innerHTML = `<div class="alert alert-success">${res.message}</div>`;
-        form.reset();
-      } else {
-        document.getElementById('submitAlert').innerHTML = `<div class="alert alert-danger">${res.message}</div>`;
-      }
+      updatePekanValue();
+      btnSubmit.disabled = true; btnSubmit.textContent = "Mengirim...";
+      const obj = {}; new FormData(form).forEach((v, k) => obj[k] = v);
+      const res = await callGAS('submitMutabaah', obj);
+      btnSubmit.disabled = false; btnSubmit.textContent = "Kirim Data Mutaba'ah";
+      submitAlert.innerHTML = `<div class="alert alert-${res.success ? 'success' : 'danger'} py-2">${res.message}</div>`;
+      if (res.success) { form.reset(); initPeriodeDropdowns(); }
     }
 
     async function muatGrafikDanRiwayat() {
-      tampilkanQuoteHarian();
-      let response = await callGAS('getRiwayatPribadi', { username: userAktif.username });
-      let riwayat = response.riwayat || [];
-      let kesimpulan = response.kesimpulan;
-
-      let labels = riwayat.map(d => d.pekan);
-      let persens = riwayat.map(d => d.persentase);
-
-      let ctx = document.getElementById('myChart').getContext('2d');
+      const res = await callGAS('getRiwayatPribadi', { username: userAktif.username });
+      const riwayat = res.riwayat || [];
       if (chartInstance) chartInstance.destroy();
-
-      chartInstance = new Chart(ctx, {
+      chartInstance = new Chart(myChart.getContext('2d'), {
         type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            label: 'Persentase Capaian (%)',
-            data: persens,
-            borderColor: '#0b4f32',
-            backgroundColor: 'rgba(11, 79, 50, 0.15)',
-            fill: true,
-            tension: 0.3
-          }]
-        },
+        data: { labels: riwayat.map(d => d.pekan), datasets: [{ label: 'Capaian (%)', data: riwayat.map(d => d.persentase), borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.15)', fill: true, tension: 0.35 }] },
         options: { responsive: true, maintainAspectRatio: false }
       });
-
-      let tbody = document.getElementById('tabelRiwayatBody');
-      tbody.innerHTML = "";
-      if (riwayat.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted">Belum ada riwayat pengisian.</td></tr>`;
-      } else {
-        riwayat.forEach((r, idx) => {
-          let tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td>${idx + 1}</td>
-            <td class="small text-muted">${r.tanggal}</td>
-            <td class="fw-bold">${r.pekan}</td>
-            <td class="text-center">${r.totalSkor}</td>
-            <td class="text-center"><span class="badge bg-success">${r.persentase}%</span></td>
-          `;
-          tbody.appendChild(tr);
-        });
-      }
-
-      let boxKes = document.getElementById('boxKesimpulan');
-      if (kesimpulan && kesimpulan.status === "NAIK") {
-        boxKes.innerHTML = `<div class="alert alert-success"><h6 class="fw-bold mb-1">Status: MENINGKAT 🚀</h6><p class="mb-0 small">${kesimpulan.pesan}</p></div>`;
-      } else if (kesimpulan && kesimpulan.status === "TURUN") {
-        boxKes.innerHTML = `<div class="alert alert-warning"><h6 class="fw-bold mb-1">Status: MENURUN 📉</h6><p class="mb-0 small">${kesimpulan.pesan}</p></div>`;
-      } else if (kesimpulan) {
-        boxKes.innerHTML = `<div class="alert alert-info"><h6 class="fw-bold mb-1">Status: STABIL ⚖️</h6><p class="mb-0 small">${kesimpulan.pesan}</p></div>`;
-      }
+      tabelRiwayatBody.innerHTML = riwayat.length ? riwayat.map((r, i) => `<tr><td>${i+1}</td><td class="text-muted">${r.tanggal}</td><td class="fw-bold">${r.pekan}</td><td class="text-center">${r.totalSkor}</td><td class="text-center"><span class="badge bg-success rounded-pill">${r.persentase}%</span></td></tr>`).join('') : `<tr><td colspan="5" class="text-center py-4 text-muted">Belum ada riwayat.</td></tr>`;
+      applyTableTools('tabelRiwayatBody', 'searchRiwayat', 'pageSizeRiwayat', 'pageInfoRiwayat');
+      boxKesimpulan.innerHTML = res.kesimpulan ? `<div class="alert alert-info rounded-4"><strong>Status: ${res.kesimpulan.status}</strong><br><small>${res.kesimpulan.pesan}</small></div>` : '';
     }
 
     async function muatRekap() {
-      let filterObj = {
-        username: document.getElementById('filterUsername').value,
-        kelas: document.getElementById('filterKelas').value,
-        pembina: document.getElementById('filterPembina').value
-      };
+      const f = { username: filterUsername.value, kelas: filterKelas.value, pembina: filterPembina.value };
+      if (userAktif.role !== 'Admin') { if (userAktif.role === 'Pembina') f.pembina = userAktif.nama; else f.username = userAktif.username; }
+      const res = await callGAS('getRekapData', f);
+      tabelRekapBody.innerHTML = res.data?.length ? res.data.map(i => `<tr><td><b>${i.nama}</b></td><td>${i.role}</td><td>${i.kelas}</td><td>${i.pembina}</td><td>${i.pekan}</td><td class="text-center">${i.totalSkor}</td><td class="text-center"><span class="badge bg-success rounded-pill">${i.persentase}%</span></td></tr>`).join('') : `<tr><td colspan="7" class="text-center py-4 text-muted">Tidak ada data.</td></tr>`;
+      applyTableTools('tabelRekapBody', 'searchRekap', 'pageSizeRekap', 'pageInfoRekap');
+    }
 
-      if (userAktif.role !== 'Admin') {
-        if (userAktif.role === 'Pembina') filterObj.pembina = userAktif.nama;
-        else filterObj.username = userAktif.username;
-      }
-
-      let res = await callGAS('getRekapData', filterObj);
-      let tbody = document.getElementById('tabelRekapBody');
-      tbody.innerHTML = "";
-
-      if (!res.data || res.data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted">Tidak ada data rekapitulasi.</td></tr>`;
-        return;
-      }
-
-      res.data.forEach(item => {
-        let tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><b>${item.nama}</b></td>
-          <td>${item.role}</td>
-          <td>${item.kelas}</td>
-          <td>${item.pembina}</td>
-          <td>${item.pekan}</td>
-          <td class="text-center">${item.totalSkor}</td>
-          <td class="text-center"><span class="badge bg-success">${item.persentase}%</span></td>
-        `;
-        tbody.appendChild(tr);
-      });
+    function exportRekapCSV() {
+      const rows = [...document.querySelectorAll('#tabelRekapBody tr')].map(tr => [...tr.children].map(td => `"${td.innerText.replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob([`Nama,Role,Kelas,Pembina,Pekan,Skor,Persen\n${rows.join('\n')}`], { type: 'text/csv' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'rekap-mutabaah.csv'; a.click();
     }
 
     async function muatMiniRapor() {
-      let usernameSel = document.getElementById('raporUsername').value;
-      if (usernameSel === 'SEMUA') usernameSel = userAktif.username;
+      const u = raporUsername.value === 'SEMUA' ? userAktif.username : raporUsername.value;
+      const res = await callGAS('getRekapData', { username: u });
+      rNama.textContent = userAktif.nama; rRole.textContent = userAktif.role; rKelas.textContent = userAktif.kelas; rPembina.textContent = userAktif.pembina;
+      const d = (res.data || []).filter(x => x.username === u);
+      rTabelBody.innerHTML = d.length ? d.map(i => `<tr><td>${i.pekan}</td><td>${i.totalSkor}</td><td><b>${i.persentase}%</b></td><td><span class="badge bg-${i.persentase < 70 ? 'danger' : i.persentase < 85 ? 'warning text-dark' : 'success'} rounded-pill">${i.persentase < 70 ? 'Maqbul' : i.persentase < 85 ? 'Jayyid' : 'Mumtaz'}</span></td></tr>`).join('') : `<tr><td colspan="4" class="py-3 text-muted">Belum ada catatan.</td></tr>`;
+      applyTableTools('rTabelBody', 'searchRapor', 'pageSizeRapor', 'pageInfoRapor');
+    }
 
-      let res = await callGAS('getRekapData', { username: usernameSel });
-      let tbody = document.getElementById('rTabelBody');
-      tbody.innerHTML = "";
+    function muatJurnalMuhasabah() {
+      const data = JSON.parse(localStorage.getItem('bpi_jurnal') || '[]');
+      listJurnalContainer.innerHTML = data.length ? data.map((j, i) => `<div class="p-3 rounded-3 bg-light border d-flex justify-content-between gap-2"><div><small class="text-muted">${j.tgl}</small><div>${j.isi}</div></div><button class="btn btn-sm btn-outline-danger align-self-start" onclick="hapusJurnal(${i})"><i class="bi bi-trash"></i></button></div>`).join('') : `<div class="text-muted small">Belum ada catatan muhasabah.</div>`;
+    }
+    function simpanJurnalMuhasabah() {
+      const data = JSON.parse(localStorage.getItem('bpi_jurnal') || '[]');
+      data.unshift({ tgl: new Date().toLocaleString('id-ID'), isi: inputJurnal.value });
+      localStorage.setItem('bpi_jurnal', JSON.stringify(data)); inputJurnal.value = ''; muatJurnalMuhasabah();
+    }
+    function hapusJurnal(idx) {
+      const data = JSON.parse(localStorage.getItem('bpi_jurnal') || '[]');
+      data.splice(idx, 1); localStorage.setItem('bpi_jurnal', JSON.stringify(data)); muatJurnalMuhasabah();
+    }
 
-      document.getElementById('rNama').textContent = userAktif.nama;
-      document.getElementById('rRole').textContent = userAktif.role;
-      document.getElementById('rKelas').textContent = userAktif.kelas;
-      document.getElementById('rPembina').textContent = userAktif.pembina;
-
-      let dataUser = (res.data || []).filter(d => d.username === usernameSel);
-
-      if (dataUser.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="text-muted">Belum ada catatan mutaba'ah pada periode ini.</td></tr>`;
-        return;
-      }
-
-      dataUser.forEach(item => {
-        let predikat = "Mumtaz (Sangat Baik)";
-        let bgClass = "bg-success";
-        if (item.persentase < 70) { predikat = "Maqbul (Perlu Bimbingan)"; bgClass = "bg-danger"; }
-        else if (item.persentase < 85) { predikat = "Jayyid (Baik)"; bgClass = "bg-warning text-dark"; }
-
-        let tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${item.pekan}</td>
-          <td>${item.totalSkor}</td>
-          <td><b>${item.persentase}%</b></td>
-          <td><span class="badge ${bgClass}">${predikat}</span></td>
-        `;
-        tbody.appendChild(tr);
-      });
+    function hitungZakat() {
+      const v = Number(zakatInput.value || 0);
+      zakatOutput.textContent = 'Rp ' + Math.round(v * 0.025).toLocaleString('id-ID');
     }
 
     async function muatPresensiPage() {
-      document.getElementById('presTanggal').valueAsDate = new Date();
-      document.getElementById('presKelas').value = userAktif.kelas || '';
-
-      let pesertaList = await callGAS('getPesertaBinaan', { pembinaNama: userAktif.nama, roleUser: userAktif.role });
-      let tbody = document.getElementById('tabelPesertaPresensiBody');
-      tbody.innerHTML = "";
-
-      if (!Array.isArray(pesertaList) || pesertaList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted">Belum ada peserta dalam kelompok binaan Anda.</td></tr>`;
-        return;
-      }
-
-      pesertaList.forEach((p, idx) => {
-        let tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="text-center">${idx + 1}</td>
-          <td><b>${p.nama}</b><br><small class="text-muted">${p.username}</small></td>
-          <td class="text-center"><input type="radio" name="st_${p.username}" value="Hadir" checked></td>
-          <td class="text-center"><input type="radio" name="st_${p.username}" value="Sakit"></td>
-          <td class="text-center"><input type="radio" name="st_${p.username}" value="Izin"></td>
-          <td class="text-center"><input type="radio" name="st_${p.username}" value="Alpa"></td>
-          <td><input type="text" id="ket_${p.username}" class="form-control form-control-sm" placeholder="Keterangan"></td>
-        `;
-        tr.dataset.username = p.username;
-        tr.dataset.nama = p.nama;
-        tr.dataset.kelas = p.kelas;
-        tbody.appendChild(tr);
-      });
+      presTanggal.valueAsDate = new Date(); presKelas.value = userAktif.kelas || '';
+      const list = await callGAS('getPesertaBinaan', { pembinaNama: userAktif.nama, roleUser: userAktif.role });
+      tabelPesertaPresensiBody.innerHTML = Array.isArray(list) && list.length ? list.map((p, i) => `<tr data-username="${p.username}" data-nama="${p.nama}" data-kelas="${p.kelas}"><td class="text-center">${i+1}</td><td><b>${p.nama}</b></td><td class="text-center"><input type="radio" name="st_${p.username}" value="Hadir" checked></td><td class="text-center"><input type="radio" name="st_${p.username}" value="Sakit"></td><td class="text-center"><input type="radio" name="st_${p.username}" value="Izin"></td><td class="text-center"><input type="radio" name="st_${p.username}" value="Alpa"></td><td><input type="text" id="ket_${p.username}" class="form-control form-control-sm"></td></tr>`).join('') : `<tr><td colspan="7" class="text-center py-4 text-muted">Belum ada peserta.</td></tr>`;
     }
 
     async function prosesSimpanPresensi() {
-      let btn = document.getElementById('btnSavePresensi');
-      btn.disabled = true; btn.textContent = "Menyimpan...";
-
-      let rows = document.querySelectorAll('#tabelPesertaPresensiBody tr');
-      let dataPeserta = [];
-
-      rows.forEach(tr => {
-        let uName = tr.dataset.username;
-        let nama = tr.dataset.nama;
-        let kelas = tr.dataset.kelas;
-        if (uName) {
-          let stVal = document.querySelector(`input[name="st_${uName}"]:checked`).value;
-          let ketVal = document.getElementById(`ket_${uName}`).value;
-          dataPeserta.push({
-            username: uName,
-            nama: nama,
-            kelas: kelas,
-            status: stVal,
-            keterangan: ketVal
-          });
-        }
-      });
-
-      let presObj = {
-        hari: document.getElementById('presHari').value,
-        tanggal: document.getElementById('presTanggal').value,
-        kelas: document.getElementById('presKelas').value,
-        pembina: userAktif.nama,
-        peserta: dataPeserta
-      };
-
-      let res = await callGAS('simpanDaftarHadir', presObj);
-      btn.disabled = false; btn.textContent = "Simpan Daftar Hadir";
-      if (res.success) {
-        document.getElementById('alertPresensi').innerHTML = `<div class="alert alert-success py-2 small">${res.message}</div>`;
-      } else {
-        document.getElementById('alertPresensi').innerHTML = `<div class="alert alert-danger py-2 small">${res.message}</div>`;
-      }
+      const peserta = [...document.querySelectorAll('#tabelPesertaPresensiBody tr[data-username]')].map(tr => ({
+        username: tr.dataset.username, nama: tr.dataset.nama, kelas: tr.dataset.kelas,
+        status: document.querySelector(`input[name="st_${tr.dataset.username}"]:checked`).value,
+        keterangan: document.getElementById(`ket_${tr.dataset.username}`).value
+      }));
+      const res = await callGAS('simpanDaftarHadir', { hari: presHari.value, tanggal: presTanggal.value, kelas: presKelas.value, pembina: userAktif.nama, peserta });
+      alertPresensi.innerHTML = `<div class="alert alert-${res.success ? 'success' : 'danger'} py-2">${res.message}</div>`;
     }
 
     async function muatTabelRekapPresensi() {
-      let res = await callGAS('getRekapPresensi', { pembinaNama: userAktif.nama, roleUser: userAktif.role });
-      let tbody = document.getElementById('tabelRekapPresensiBody');
-      tbody.innerHTML = "";
-
-      if (!res.data || res.data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Belum ada catatan presensi.</td></tr>`;
-        return;
-      }
-
-      res.data.forEach(item => {
-        let bgBadge = "bg-success";
-        if (item.status === "Sakit") bgBadge = "bg-info text-dark";
-        if (item.status === "Izin") bgBadge = "bg-warning text-dark";
-        if (item.status === "Alpa") bgBadge = "bg-danger";
-
-        let tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${item.tanggal}</td>
-          <td>${item.hari}</td>
-          <td><b>${item.nama}</b></td>
-          <td>${item.kelas}</td>
-          <td class="text-center"><span class="badge ${bgBadge}">${item.status}</span></td>
-          <td>${item.keterangan}</td>
-        `;
-        tbody.appendChild(tr);
-      });
+      const res = await callGAS('getRekapPresensi', { pembinaNama: userAktif.nama, roleUser: userAktif.role });
+      tabelRekapPresensiBody.innerHTML = res.data?.length ? res.data.map(i => `<tr><td>${i.tanggal}</td><td>${i.hari}</td><td><b>${i.nama}</b></td><td>${i.kelas}</td><td class="text-center"><span class="badge bg-success">${i.status}</span></td><td>${i.keterangan}</td></tr>`).join('') : `<tr><td colspan="6" class="text-center py-4 text-muted">Belum ada presensi.</td></tr>`;
+      applyTableTools('tabelRekapPresensiBody', 'searchPresensi', 'pageSizePresensi', 'pageInfoPresensi');
     }
 
     function generateMateriAIBPI() {
-      let topik = document.getElementById('aiTopik').value;
-      let kat = document.getElementById('aiKategori').value;
-      let btn = document.getElementById('btnGenAI');
-
-      btn.disabled = true; btn.textContent = "Memproses AI...";
-
+      btnGenAI.disabled = true; btnGenAI.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+      const topik = aiTopik.value.trim(), kat = aiKategori.value, aud = document.getElementById('aiAudiens')?.value || 'Asatiz & Guru';
       setTimeout(() => {
-        btn.disabled = false; btn.textContent = "Buat Materi AI";
-        document.getElementById('hasilMateriAI').classList.remove('hidden-section');
+        btnGenAI.disabled = false; btnGenAI.textContent = 'Buat AI';
+        hasilMateriAI.classList.remove('hidden-section');
+        outKategori.textContent = kat;
+        outAudiens.textContent = 'Audiens: ' + aud;
+        outJudul.textContent = "Panduan BPI: " + topik;
+        outGambar.src = gambarKategori[kat] || gambarKategori["Akhlak & Adab"];
+        outTujuan.textContent = `Setelah mengikuti sesi ini, ${aud} diharapkan memahami hakikat "${topik}", menumbuhkan kesadaran ruhiyah, dan mampu mengamalkannya secara konsisten.`;
+        outDalil.innerHTML = `<strong>Dalil Utama:</strong> "Sesungguhnya amal itu tergantung niatnya, dan setiap orang akan mendapatkan apa yang ia niatkan." (HR. Bukhari & Muslim) — relevan dalam meluruskan niat pada amalan <em>${topik}</em>.`;
+        outUraian.textContent = `1. Hakikat & Pengertian ${topik}\nMenjelaskan makna syar'i dari ${topik} dalam kategori ${kat}.\n\n2. Urgensi & Keutamaan\nMenguatkan benteng ruhiyah, menenangkan hati, dan menjadi teladan nyata.\n\n3. Langkah Praktis Pembiasaan\n- Luruskan niat karena Allah SWT.\n- Mulai dari langkah kecil yang istiqamah.\n- Evaluasi capaian melalui Mutaba'ah Yaumiyah.`;
+        outKisah.textContent = `Para salafus shalih selalu menjaga konsistensi dalam ${topik}, bahkan di tengah kesibukan dakwah, sehingga melahirkan keberkahan yang luas.`;
+        outAplikasi.innerHTML = `<li>Membiasakan ${topik} minimal 1x sehari secara sadar.</li><li>Mengajak rekan/santri di lingkungan ${aud} untuk saling mengingatkan.</li><li>Mencatat progres harian pada Mutaba'ah Yaumiyah BPI Al Firdaus.</li>`;
+      }, 650);
+    }
 
-        document.getElementById('outKategori').textContent = kat;
-        document.getElementById('outJudul').textContent = "Panduan BPI: " + topik;
-        
-        let imgUrl = gambarKategori[kat] || "https://images.unsplash.com/photo-1542816417-0983cbe82752?w=800&auto=format&fit=crop&q=80";
-        document.getElementById('outGambar').src = imgUrl;
-
-        document.getElementById('outDalil').textContent = `"Dan berkatalah Rasulullah: Ya Rabbku, sesungguhnya kaumku menjadikan Al-Qur'an ini sesuatu yang tidak dihiraukan." (QS. Al-Furqan: 30)`;
-
-        document.getElementById('outUraian').textContent = `1. Pengertian & Kedudukan ${topik}:\nSetiap muslim yang merindukan derajat muttaqin senantiasa menjaga keistiqamahan dalam ${topik}.\n\n2. Urgensi & Keutamaan:\nKeutamaan amalan ini memperkuat benteng ruhiyah dan menjadi teladan nyata bagi santri serta sesama asatiz.\n\n3. Langkah Praktis Pembiasaan:\n- Luruskan niat semata-mata mengharap rida Allah SWT.\n- Buat target harian yang terukur dan disiplin dievaluasi melalui Mutaba'ah Yaumiyah.`;
-
-        let ulApp = document.getElementById('outAplikasi');
-        ulApp.innerHTML = `
-          <li>Rutin melakukan ${topik} minimal 1x sehari secara konsisten.</li>
-          <li>Mengajak minimal 1 orang rekan / santri untuk mengamalkan kebiasaan baik ini.</li>
-          <li>Mengisi capaian harian pada lembar Mutaba'ah Yaumiyah Al Firdaus.</li>
-        `;
-      }, 1000);
+    async function prosesRegistrasiMandiri() {
+      const res = await callGAS('registrasiAkunMandiri', { username: regUsername.value, nama: regNama.value, pin: regPin.value, role: regRole.value, kelas: regKelas.value, pembina: regPembina.value });
+      alertRegMandiri.innerHTML = `<div class="alert alert-${res.success ? 'success' : 'danger'} py-2">${res.message}</div>`;
     }
 
     async function muatKelolaAkun() {
-      let res = await callGAS('getDaftarAkun', { adminUsername: userAktif.username, adminPin: userAktif.pin });
-      let tbody = document.getElementById('tabelAkunBody');
-      tbody.innerHTML = "";
-
-      if (!res.success || !res.data || res.data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Belum ada data akun.</td></tr>`;
-        return;
-      }
-
-      res.data.forEach(acc => {
-        let tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><b>${acc.username}</b></td>
-          <td>${acc.nama}</td>
-          <td><span class="badge bg-secondary">${acc.role}</span></td>
-          <td>${acc.kelas}</td>
-          <td>${acc.pembina}</td>
-          <td class="text-center">
-            <button class="btn btn-sm btn-outline-warning me-1" onclick='editAkunModal(${JSON.stringify(acc)})'><i class="bi bi-pencil-fill"></i></button>
-            <button class="btn btn-sm btn-outline-info me-1" onclick="resetPinPrompt('${acc.username}')"><i class="bi bi-key-fill"></i></button>
-            <button class="btn btn-sm btn-outline-danger" onclick="hapusAkunPrompt('${acc.username}')"><i class="bi bi-trash-fill"></i></button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function editAkunModal(acc) {
-      document.getElementById('accUsername').value = acc.username;
-      document.getElementById('accUsername').readOnly = true;
-      document.getElementById('accNama').value = acc.nama;
-      document.getElementById('accRole').value = acc.role;
-      document.getElementById('accKelas').value = acc.kelas;
-      document.getElementById('accPembina').value = acc.pembina;
-      document.getElementById('titleModalAkun').textContent = "Edit Akun: " + acc.username;
-      bukaModalAkun();
+      const res = await callGAS('getDaftarAkun', { adminUsername: userAktif.username, adminPin: userAktif.pin });
+      tabelAkunBody.innerHTML = res.data?.length ? res.data.map(a => `<tr><td><b>${a.username}</b></td><td>${a.nama}</td><td>${a.role}</td><td>${a.kelas}</td><td>${a.pembina}</td><td class="text-center"><button class="btn btn-sm btn-outline-danger" onclick="hapusAkunPrompt('${a.username}')"><i class="bi bi-trash-fill"></i></button></td></tr>`).join('') : `<tr><td colspan="6" class="text-center py-4 text-muted">Belum ada akun.</td></tr>`;
+      applyTableTools('tabelAkunBody', 'searchAkun', 'pageSizeAkun', 'pageInfoAkun');
     }
 
     async function simpanDataAkunForm() {
-      let uObj = {
-        username: document.getElementById('accUsername').value,
-        nama: document.getElementById('accNama').value,
-        pin: document.getElementById('accPin').value,
-        role: document.getElementById('accRole').value,
-        kelas: document.getElementById('accKelas').value,
-        pembina: document.getElementById('accPembina').value
-      };
-
-      let res = await callGAS('simpanAkun', { adminUsername: userAktif.username, adminPin: userAktif.pin, userObj: uObj });
-      let el = document.getElementById('modalAkun');
-      let m = bootstrap.Modal.getInstance(el);
-      if (m) m.hide();
-      document.getElementById('alertKelolaAkun').innerHTML = `<div class="alert alert-success py-2">${res.message}</div>`;
-      muatKelolaAkun();
+      const res = await callGAS('simpanAkun', { adminUsername: userAktif.username, adminPin: userAktif.pin, userObj: { username: accUsername.value, nama: accNama.value, pin: accPin.value, role: accRole.value, kelas: accKelas.value, pembina: accPembina.value } });
+      alertKelolaAkun.innerHTML = `<div class="alert alert-success py-2">${res.message}</div>`;
+      bootstrap.Modal.getInstance(modalAkun)?.hide(); muatKelolaAkun();
     }
 
     async function hapusAkunPrompt(targetUsername) {
-      if (confirm("Apakah Anda yakin ingin menghapus akun '" + targetUsername + "'?")) {
-        let res = await callGAS('hapusAkun', { adminUsername: userAktif.username, adminPin: userAktif.pin, targetUsername: targetUsername });
-        document.getElementById('alertKelolaAkun').innerHTML = `<div class="alert alert-success py-2">${res.message}</div>`;
-        muatKelolaAkun();
-      }
-    }
-
-    async function resetPinPrompt(targetUsername) {
-      let pinBaru = prompt("Masukkan PIN baru untuk akun '" + targetUsername + "':", "1234");
-      if (pinBaru) {
-        let res = await callGAS('resetPinAkun', { adminUsername: userAktif.username, adminPin: userAktif.pin, targetUsername: targetUsername, pinBaru: pinBaru });
-        document.getElementById('alertKelolaAkun').innerHTML = `<div class="alert alert-success py-2">${res.message}</div>`;
-        muatKelolaAkun();
-      }
+      const res = await callGAS('hapusAkun', { adminUsername: userAktif.username, adminPin: userAktif.pin, targetUsername });
+      alertKelolaAkun.innerHTML = `<div class="alert alert-success py-2">${res.message}</div>`; muatKelolaAkun();
     }
   </script>
 </body>
